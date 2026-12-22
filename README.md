@@ -20,10 +20,10 @@ All analysis routes are served through `app.py` (`templates/index.html` + `stati
 
 ## Tech Stack
 
-- **Backend:** Python, Flask
-- **ML & Vision:** scikit-learn, NumPy, OpenCV (`opencv-python`), Pillow
+- **Backend:** <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="16" height="16" align="top" alt="Python" /> **Python**, <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/flask/FFFFFF" /><img src="https://cdn.simpleicons.org/flask/18181B" width="16" height="16" align="top" alt="Flask" /></picture> **Flask**
+- **ML & Vision:** <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" width="16" height="16" align="top" alt="scikit-learn" /> **scikit-learn**, <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" width="16" height="16" align="top" alt="NumPy" /> **NumPy**, <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" width="16" height="16" align="top" alt="OpenCV" /> **OpenCV** (`opencv-python`), Pillow
 - **Network & OSINT:** Requests, `dnspython`, `python-whois`, `phonenumbers`
-- **Frontend:** HTML/Tailwind CSS (`templates/index.html`, `static/`)
+- **Frontend:** <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" width="16" height="16" align="top" alt="HTML" /> **HTML** / <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" width="16" height="16" align="top" alt="Tailwind CSS" /> **Tailwind CSS** (`templates/index.html`, `static/`)
 
 ## Run Locally
 
