@@ -1,0 +1,9 @@
+flask
+scikit-learn
+numpy
+opencv-python
+pillow
+requests
+dnspython
+python-whois
+phonenumbers
