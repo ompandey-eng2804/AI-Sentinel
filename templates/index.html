@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tejas Shield | IPS Academy Phishing Defense</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700;900&display=swap');
+
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff003c;
+            --neon-purple: #b026ff;
+            --neon-emerald: #10b981;
+            --neon-amber: #f59e0b;
+            --neon-rose: #f43f5e;
+            --neon-indigo: #6366f1;
+            --neon-lime: #84cc16;
+            --neon-teal: #14b8a6;
+            --dark-bg: #020203; 
+        }
+
+        body { font-family: 'Space Grotesk', sans-serif; background-color: var(--dark-bg); color: #e2e8f0; scroll-behavior: smooth; overflow-x: hidden; }
+
+        .cyber-grid { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px); background-size: 30px 30px; z-index: -3; animation: panGrid 20s linear infinite; }
+        @keyframes panGrid { 0% { transform: translateY(0); } 100% { transform: translateY(30px); } }
+
+        .ambient-glow { position: fixed; border-radius: 50%; filter: blur(140px); z-index: -2; opacity: 0.35; animation: drift 20s infinite alternate ease-in-out; pointer-events: none; }
+        .glow-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--neon-purple); }
+        .glow-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: var(--neon-cyan); }
+        .glow-3 { top: 40%; left: 30%; width: 40vw; height: 40vw; background: rgba(16, 185, 129, 0.15); filter: blur(180px); }
+        @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(50px, 50px) scale(1.1); } }
+
+        .tejas-logo-container { position: relative; display: inline-flex; align-items: center; gap: 0.75rem; }
+        .shield-icon { filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.8)); animation: float-shield 3s ease-in-out infinite; }
+        @keyframes float-shield { 0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.5)); } 50% { transform: translateY(-3px) scale(1.05); filter: drop-shadow(0 0 15px rgba(0, 240, 255, 1)); } }
+
+        .glitch-text { position: relative; font-weight: 900; font-size: 1.5rem; letter-spacing: 2px; white-space: nowrap; }
+        .glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent; pointer-events: none; }
+        .glitch-text::before { left: 2px; text-shadow: -2px 0 var(--neon-magenta); animation: cyber-glitch 3s infinite linear alternate-reverse; }
+        .glitch-text::after { left: -2px; text-shadow: 2px 0 var(--neon-cyan); animation: cyber-glitch 2s infinite linear alternate-reverse; }
+        @keyframes cyber-glitch { 0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); } 20% { clip-path: inset(80% 0 5% 0); transform: translate(-1px, 2px); } 40% { clip-path: inset(40% 0 40% 0); transform: translate(-2px, 1px); } 60% { clip-path: inset(30% 0 50% 0); transform: translate(-1px, 2px); } 80% { clip-path: inset(15% 0 75% 0); transform: translate(-2px, 1px); } 100% { clip-path: inset(5% 0 85% 0); transform: translate(0, 0); } }
+
+        .glass-card { background: rgba(10, 10, 15, 0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 240, 255, 0.2); border-top: 1px solid rgba(0, 240, 255, 0.4); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .glass-card:hover { background: rgba(10, 10, 15, 0.6); border-color: var(--neon-cyan); box-shadow: 0 10px 40px rgba(0, 240, 255, 0.25), inset 0 0 20px rgba(0, 240, 255, 0.1); transform: translateY(-5px); }
+        
+        .adv-card { position: relative; overflow: hidden; }
+        .adv-card::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent); transform: skewX(-20deg); transition: 0.5s; }
+        .adv-card:hover::after { left: 150%; }
+
+        .detail-card-3d { transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease, background 0.5s; transform-style: preserve-3d; perspective: 1000px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(0, 240, 255, 0.1); border-radius: 16px; padding: 20px; backdrop-filter: blur(10px); }
+        .detail-card-3d:hover { transform: translateY(-10px) rotateX(10deg) rotateY(-5deg); box-shadow: 0 25px 50px -12px rgba(0, 240, 255, 0.3), 0 0 20px rgba(176, 38, 255, 0.3); border-color: var(--neon-cyan); background: rgba(0, 240, 255, 0.08); }
+
+        .cyber-input { background: rgba(0, 0, 0, 0.6) !important; border: 2px solid rgba(255, 255, 255, 0.15); color: var(--neon-cyan); transition: all 0.3s ease; }
+        .cyber-input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 25px rgba(0, 240, 255, 0.3); outline: none; }
+
+        .neon-btn { position: relative; background: transparent; border: 2px solid var(--neon-cyan); color: var(--neon-cyan); text-transform: uppercase; letter-spacing: 2px; overflow: hidden; transition: 0.3s; cursor: pointer; }
+        .neon-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent); transition: 0.5s; }
+        .neon-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 25px var(--neon-cyan), 0 0 50px var(--neon-cyan); }
+        .neon-btn:hover::before { left: 100%; }
+
+        .fade-in { animation: fadeIn 1s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .modal-danger { animation: threatPulse 0.4s infinite alternate; border-color: #ff003c; }
+        @keyframes threatPulse { 0% { box-shadow: 0 0 20px rgba(255,0,60,0.5), inset 0 0 10px rgba(255,0,60,0.3); transform: scale(1); } 100% { box-shadow: 0 0 90px rgba(255,0,60,0.9), inset 0 0 40px rgba(255,0,60,0.6); transform: scale(1.02); } }
+        .modal-safe { animation: safePulse 1.5s infinite alternate ease-in-out; border-color: #00f0ff; }
+        @keyframes safePulse { 0% { box-shadow: 0 0 20px rgba(0,240,255,0.4), inset 0 0 10px rgba(0,240,255,0.3); } 100% { box-shadow: 0 0 90px rgba(0,240,255,0.7), inset 0 0 40px rgba(0,240,255,0.5); } }
+
+        .scanlines { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.25)); background-size: 100% 4px; z-index: 5; opacity: 0.4; }
+
+        @keyframes borderGlow { 0% { box-shadow: 0 0 15px var(--neon-purple), inset 0 0 15px var(--neon-cyan); } 50% { box-shadow: 0 0 40px var(--neon-cyan), inset 0 0 25px var(--neon-purple); } 100% { box-shadow: 0 0 15px var(--neon-purple), inset 0 0 15px var(--neon-cyan); } }
+        .unique-box { animation: borderGlow 4s infinite alternate; }
+        
+        /* --- ✨ THE SCROLL ANIMATION CSS --- */
+        .scattered { opacity: 0; filter: blur(12px); transform: translateY(80px) scale(0.9) rotate(-3deg); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .assembled { opacity: 1; filter: blur(0); transform: translateY(0) scale(1) rotate(0); }
+
+        /* --- ✨ SPARKY CSS --- */
+        #sparky-container { position: fixed; z-index: 9998; pointer-events: none; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -50%); }
+        #sparky-bubble { pointer-events: auto; position: relative; margin-bottom: 10px; width: max-content; max-width: 250px; }
+        #sparky-sprite-wrapper { pointer-events: auto; position: relative; cursor: pointer; perspective: 600px; }
+        #sparky-flip-wrapper { transition: transform 0.3s ease-in-out; transform-style: preserve-3d; }
+
+        @keyframes waddle3D { 0%, 100% { transform: translateY(0) rotateZ(0deg) rotateY(0deg) scale(1); } 25% { transform: translateY(-10px) rotateZ(-8deg) rotateY(15deg) scale(1.05); } 50% { transform: translateY(0) rotateZ(0deg) rotateY(0deg) scale(1); } 75% { transform: translateY(-10px) rotateZ(8deg) rotateY(-15deg) scale(1.05); } }
+        @keyframes idleBreathing { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.03) translateY(-4px); } }
+        @keyframes waveHello { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-20deg); } 75% { transform: rotate(20deg); } }
+
+        .sparky-walking { animation: waddle3D 0.4s infinite ease-in-out !important; }
+        .sparky-idle { animation: idleBreathing 3s ease-in-out infinite; }
+        .sparky-waving { animation: waveHello 1s infinite !important; }
+
+        /* ✨ TEJAS AI CHAT TERMINAL CSS ✨ */
+        .chat-container::-webkit-scrollbar { width: 6px; }
+        .chat-container::-webkit-scrollbar-thumb { background: #fbbf24; border-radius: 10px; }
+        .chat-message-bot { background: linear-gradient(135deg, #fef08a 0%, #fef9c3 100%); border-left: 4px solid #f59e0b; padding: 14px; margin-bottom: 12px; border-radius: 0 16px 16px 16px; color: #78350f; font-weight: 600; font-size: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 90%; }
+        .chat-message-user { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); border-right: 4px solid #db2777; padding: 14px; margin-bottom: 12px; border-radius: 16px 0 16px 16px; text-align: right; color: #831843; font-weight: 600; font-size: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 90%; margin-left: auto; }
+
+        .browser-mockup { background: #e2e8f0; border-radius: 8px 8px 0 0; padding: 4px 8px; display: flex; gap: 4px; align-items: center; border-bottom: 1px solid #cbd5e1; }
+        .browser-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        /* ✨ LIVE IFRAME HACK CSS ✨ */
+        .iframe-preview-container { width: 100%; height: 100%; position: absolute; top: 0; left: 0; overflow: hidden; background-color: #111; }
+        .iframe-preview { width: 400%; height: 400%; position: absolute; top: 0; left: 0; border: none; transform: scale(0.25); transform-origin: top left; }
+        .iframe-glass-shield { position: absolute; inset: 0; z-index: 10; cursor: not-allowed; background: transparent; }
+
+        /* Unique Feedback Animation */
+        .cyber-transmit { animation: cyber-transmit-pulse 1s infinite alternate; box-shadow: 0 0 10px #10b981, inset 0 0 10px #10b981; }
+        @keyframes cyber-transmit-pulse {
+            0% { border-color: #10b981; background-color: rgba(16, 185, 129, 0.1); }
+            100% { border-color: #00f0ff; background-color: rgba(0, 240, 255, 0.2); box-shadow: 0 0 30px #00f0ff, inset 0 0 20px #00f0ff; transform: scale(1.02); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sparky-container" class="opacity-0 transition-opacity duration-1000">
+        <div id="sparky-bubble" class="hidden p-3 md:p-4 border-4 rounded-3xl text-xs md:text-sm font-black transition-all duration-300 text-center relative pointer-events-auto backdrop-blur-md">
+            <span id="sparky-text">Hello! I'm Sparky! ✨</span>
+            <div id="sparky-pointer" class="absolute -bottom-3 w-0 h-0 border-l-[10px] border-l-transparent border-t-[10px] border-t-yellow-400 border-r-[10px] border-r-transparent"></div>
+        </div>
+        
+        <div id="sparky-sprite-wrapper" class="group mt-2" onclick="openSparkyChat()">
+            <div class="absolute inset-0 bg-yellow-400 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition-opacity animate-pulse"></div>
+            <div id="sparky-flip-wrapper">
+                <img id="sparky-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/25.png" alt="Sparky the Assistant" class="w-14 h-14 sm:w-16 sm:h-16 relative z-10 drop-shadow-[0_15px_15px_rgba(0,0,0,0.8)] sparky-idle hover:scale-110 transition-transform">
+            </div>
+        </div>
+    </div>
+
+    <div id="glitch-container" class="fixed z-[9997] pointer-events-none flex flex-col items-center opacity-0 transition-all duration-1000 transform scale-0" style="left: 50%; top: 50%;">
+        <div id="glitch-bubble" class="hidden p-3 bg-blue-900 text-blue-200 border-2 border-blue-500 rounded-2xl shadow-[0_0_20px_rgba(59,130,246,0.8)] text-xs font-black transition-all duration-300 text-center relative pointer-events-auto backdrop-blur-md mb-2 w-max max-w-[200px]">
+            <span id="glitch-text">Are you sure about that? 🤷‍♂️</span>
+            <div class="absolute -bottom-2 right-1/2 translate-x-1/2 w-0 h-0 border-l-[8px] border-l-transparent border-t-[8px] border-t-blue-500 border-r-[8px] border-r-transparent"></div>
+        </div>
+        <img id="glitch-sprite" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/1f47e.svg" alt="Glitch Trickster" class="w-24 h-24 drop-shadow-[0_10px_10px_rgba(59,130,246,0.6)] animate-pulse">
+    </div>
+
+    <div id="sparky-chat-modal" class="fixed inset-0 z-[99999] hidden flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="w-full max-w-[95vw] sm:max-w-md md:max-w-lg rounded-[2rem] overflow-hidden shadow-[0_0_80px_rgba(250,204,21,0.5)] border-[5px] border-yellow-400 bg-white flex flex-col h-[80vh] max-h-[700px] relative">
+            <div class="bg-gradient-to-r from-yellow-400 to-orange-500 p-5 border-b-4 border-yellow-600 flex justify-between items-center shadow-lg z-10">
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <img id="chat-sparky-face" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/25.png" alt="Sparky Avatar" class="w-14 h-14 rounded-full bg-white p-1 shadow-lg border-2 border-orange-300 object-cover">
+                        <div class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-green-400 border-2 border-white animate-pulse"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-black uppercase tracking-widest text-xl drop-shadow-md">Sparky AI</h3>
+                        <p class="text-yellow-100 text-xs uppercase font-bold tracking-widest">Neural Net Online ✨</p>
+                    </div>
+                </div>
+                <button onclick="closeSparkyChat()" class="text-white hover:text-red-600 text-4xl font-black transition-colors drop-shadow-md">&times;</button>
+            </div>
+            
+            <div id="chat-history" class="flex-1 overflow-y-auto p-6 chat-container bg-[#fffdf0] relative flex flex-col gap-2">
+                <div class="chat-message-bot">
+                    <p>Pika Pika! ✨ I am Sparky, Team Tejas's AI! Tell me your name, or ask me anything about hackers!</p>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white border-t-4 border-yellow-200 z-10 shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
+                <form id="sparky-chat-form" class="flex gap-2 bg-gray-50 p-2 rounded-full border-2 border-gray-200 shadow-inner">
+                    <input type="text" id="sparky-input" autocomplete="off" required class="flex-1 bg-transparent border-none px-4 py-2 text-gray-800 focus:outline-none font-bold text-[16px] placeholder-gray-400" placeholder="Type a message...">
+                    <button type="submit" class="bg-yellow-400 text-yellow-900 hover:bg-orange-500 hover:text-white font-black px-8 py-3 rounded-full transition-all shadow-md transform hover:scale-105 text-lg">SEND</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-welcome" src="{{ url_for('static', filename='welcome.mp3') }}" preload="auto"></audio>
+    <audio id="audio-click" src="{{ url_for('static', filename='click.mp3') }}" preload="auto"></audio>
+    <audio id="audio-scan" src="{{ url_for('static', filename='scan.mp3') }}" preload="auto" loop></audio>
+    <audio id="audio-success" src="{{ url_for('static', filename='success.mp3') }}" preload="auto"></audio>
+    <audio id="audio-alert" src="{{ url_for('static', filename='alert.mp3') }}" preload="auto"></audio>
+    <audio id="audio-win" src="{{ url_for('static', filename='win.mp3') }}" preload="auto"></audio>
+    <audio id="audio-lose" src="{{ url_for('static', filename='lose.mp3') }}" preload="auto"></audio>
+
+    {% if predict %}
+    <div id="cyber-modal" class="fixed inset-0 z-[99999] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 transition-opacity duration-500 w-screen h-screen overflow-y-auto">
+        {% if '⚠️' in predict or '❌' in predict or 'FAILED' in predict or 'WARNING' in predict %}
+            <div class="modal-danger bg-[#1a0005] p-6 md:p-12 rounded-2xl border-4 max-w-2xl w-full relative overflow-hidden text-center shadow-[0_0_80px_rgba(255,0,60,0.5)] my-auto">
+                <div class="absolute inset-0 scanlines opacity-50"></div>
+                <div class="text-6xl md:text-7xl mb-4 animate-bounce">🚨</div>
+                
+                <h2 class="text-2xl md:text-4xl font-black text-red-500 tracking-widest uppercase mb-4 drop-shadow-[0_0_10px_rgba(255,0,60,0.8)]">
+                    {{ predict.split('|||')[0] if '|||' in predict else "THREAT DETECTED" }}
+                </h2>
+                
+                <div class="bg-black/50 p-2 md:p-4 rounded-lg border border-red-500/30 mb-6 relative z-10 w-full overflow-hidden text-left break-words break-all" style="overflow-wrap: break-word;">
+                    {% if '|||' in predict %}
+                        {{ predict.split('|||')[1] | safe }}
+                    {% else %}
+                        <p class="text-white text-lg md:text-xl font-mono p-4 text-center">{{ predict }}</p>
+                    {% endif %}
+                    
+                    {% if domain_age or extracted_domain %}
+                    <div class="mt-4 text-center w-full">
+                        {% if domain_age %}
+                        <div class="inline-block bg-red-900/50 border border-red-500/50 px-4 py-2 rounded text-red-300 font-bold font-mono text-sm tracking-widest uppercase mt-2 w-full truncate">
+                            DOMAIN CREATED: {{ domain_age }}
+                        </div>
+                        {% endif %}
+                        {% if extracted_domain %}
+                        <div class="inline-block bg-blue-900/50 border border-blue-500/50 px-4 py-2 rounded text-blue-300 font-bold font-mono text-sm tracking-widest uppercase mt-2 w-full truncate">
+                            TARGET DOMAIN: {{ extracted_domain }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                {% if scanned_url %}
+                <div class="mb-6 relative z-10 border-2 border-red-500/30 rounded-xl overflow-hidden shadow-lg bg-black p-1">
+                    <div class="bg-gray-900 text-gray-400 text-[10px] font-mono py-1 px-2 text-left border-b border-gray-800 flex justify-between mb-1">
+                        <span>LIVE PREVIEW</span>
+                        <span class="text-red-500 animate-pulse">THREAT_LOCKED</span>
+                    </div>
+                    
+                    <div id="threat-preview-container" class="w-full h-48 md:h-64 overflow-hidden relative bg-gray-900 flex items-center justify-center">
+                        <span class="text-cyan-400 font-mono animate-pulse">INITIALIZING SECURE PREVIEW...</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                <button onclick="closeModal()" class="relative z-10 border-2 border-red-500 text-red-500 hover:bg-red-500 hover:text-black font-black px-8 md:px-10 py-3 md:py-4 tracking-widest uppercase transition-colors shadow-[0_0_15px_rgba(255,0,60,0.4)] cyber-interact rounded-lg text-sm md:text-base w-full md:w-auto">Acknowledge & Close</button>
+            </div>
+            <script>
+                document.body.style.overflow = 'hidden'; 
+                window.addEventListener('load', function() { 
+                    document.getElementById('audio-alert').play().catch(e => console.log('Audio blocked.')); 
+                    const scannedUrl = "{{ scanned_url if scanned_url else '' }}";
+                    if (scannedUrl) TejasPreviewEngine('threat-preview-container', scannedUrl, true);
+                });
+            </script>
+        {% else %}
+            <div class="modal-safe bg-[#001a15] p-6 md:p-12 rounded-2xl border-4 max-w-2xl w-full relative overflow-hidden text-center shadow-[0_0_80px_rgba(0,240,255,0.4)] my-auto">
+                <div class="absolute inset-0 scanlines opacity-30"></div>
+                <div class="text-6xl md:text-7xl mb-4">🛡️</div>
+                
+                <h2 class="text-2xl md:text-4xl font-black text-cyan-400 tracking-widest uppercase mb-4 drop-shadow-[0_0_10px_rgba(0,240,255,0.8)]">
+                    {{ predict.split('|||')[0] if '|||' in predict else "SYSTEM SECURE" }}
+                </h2>
+                
+                <div class="bg-black/50 p-2 md:p-4 rounded-lg border border-yellow-500/50 mb-6 relative z-10 w-full overflow-hidden text-left break-words break-all" style="overflow-wrap: break-word;">
+                    {% if '|||' in predict %}
+                        {{ predict.split('|||')[1] | safe }}
+                    {% else %}
+                        <p class="text-white text-lg md:text-xl font-mono p-4 text-center">{{ predict }}</p>
+                    {% endif %}
+                    
+                    {% if domain_age or extracted_domain %}
+                    <div class="mt-4 text-center w-full">
+                        {% if domain_age %}
+                        <div class="inline-block bg-cyan-900/50 border border-cyan-500/50 px-4 py-2 rounded text-yellow-400 font-bold font-mono text-sm tracking-widest uppercase mt-2 w-full truncate">
+                            DOMAIN CREATED: {{ domain_age }}
+                        </div>
+                        {% endif %}
+                        {% if extracted_domain %}
+                        <div class="inline-block bg-blue-900/50 border border-blue-500/50 px-4 py-2 rounded text-blue-300 font-bold font-mono text-sm tracking-widest uppercase mt-2 w-full truncate">
+                            TARGET DOMAIN: {{ extracted_domain }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if scanned_url %}
+                <div class="mb-6 relative z-10 border-2 border-yellow-500/50 rounded-xl overflow-hidden shadow-lg bg-black p-1">
+                    <div class="bg-gray-900 text-gray-400 text-[10px] font-mono py-1 px-2 text-left border-b border-gray-800 flex justify-between mb-1">
+                        <span>LIVE PREVIEW</span>
+                        <span class="text-cyan-400">SECURE_TUNNEL</span>
+                    </div>
+                    
+                    <div id="safe-preview-container" class="w-full h-48 md:h-64 overflow-hidden relative bg-gray-900 flex items-center justify-center">
+                        <span class="text-cyan-400 font-mono animate-pulse">INITIALIZING SECURE PREVIEW...</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                <button onclick="closeModal()" class="relative z-10 border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black font-black px-8 md:px-10 py-3 md:py-4 tracking-widest uppercase transition-colors shadow-[0_0_15px_rgba(0,240,255,0.4)] cyber-interact rounded-lg text-sm md:text-base w-full md:w-auto">Proceed Safely</button>
+            </div>
+            <script>
+                document.body.style.overflow = 'hidden';
+                window.addEventListener('load', function() { 
+                    document.getElementById('audio-success').play().catch(e => console.log('Audio blocked.')); 
+                    const scannedUrl = "{{ scanned_url if scanned_url else '' }}";
+                    if (scannedUrl) TejasPreviewEngine('safe-preview-container', scannedUrl, false);
+
+                    var duration = 3 * 1000;
+                    var animationEnd = Date.now() + duration;
+                    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999999 };
+                    function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+                    var interval = setInterval(function() {
+                        var timeLeft = animationEnd - Date.now();
+                        if (timeLeft <= 0) { return clearInterval(interval); }
+                        var particleCount = 50 * (timeLeft / duration);
+                        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }, colors: ['#00f0ff', '#b026ff', '#ffffff'] }));
+                        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }, colors: ['#00f0ff', '#b026ff', '#ffffff'] }));
+                    }, 250);
+                });
+            </script>
+        {% endif %}
+    </div>
+    {% endif %}
+    <div class="cyber-grid"></div>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <header class="sticky top-0 z-50 bg-black/60 backdrop-blur-2xl border-b border-white/10 scattered">
+        <div class="mx-auto max-w-screen-2xl px-4 md:px-8 flex items-center justify-between py-4">
+            <a href="/" class="tejas-logo-container group cyber-interact">
+                <div class="relative">
+                    <svg width="32" height="32" md:width="40" md:height="40" viewBox="0 0 95 94" class="text-cyan-400 shield-icon" fill="currentColor"><path d="M96 0V47L48 94H0V47L48 0H96Z" /></svg>
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none"><div class="w-2 h-2 md:w-3 md:h-3 border-[1.5px] border-cyan-100 opacity-80 animate-[spin_4s_linear_infinite]"></div></div>
+                </div>
+                <div class="relative overflow-hidden px-1 py-1">
+                    <span class="glitch-text text-white uppercase text-lg md:text-xl" data-text="TEJAS SHIELD">TEJAS <span class="text-cyan-400">SHIELD</span></span>
+                </div>
+            </a>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="openArcade()" class="relative flex items-center gap-2 rounded-full bg-yellow-400/10 px-4 md:px-6 py-2 text-[10px] md:text-xs font-black text-cyan-400 border-2 border-cyan-500/50 uppercase tracking-widest shadow-[0_0_15px_rgba(0,240,255,0.3)] hover:bg-yellow-400 hover:text-black transition-colors cyber-interact">
+                    <div class="text-lg">🎮</div> PLAY GAMES
+                </button>
+                <button onclick="openSparkyChat()" class="relative flex items-center gap-2 rounded-full bg-yellow-500/10 px-4 md:px-6 py-2 text-[10px] md:text-xs font-black text-yellow-400 border-2 border-yellow-500/50 uppercase tracking-widest shadow-[0_0_15px_rgba(250,204,21,0.3)] hover:bg-yellow-500 hover:text-black transition-colors cyber-interact">
+                    <div class="text-lg">💬</div> SPARKY CHAT
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="detection" class="relative pt-10 md:pt-16 pb-12 px-4 fade-in">
+        <div class="mx-auto max-w-screen-md text-center">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-purple-500/50 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 text-white text-[10px] md:text-xs font-black tracking-[0.3em] uppercase shadow-[0_0_15px_rgba(176,38,255,0.3)]">
+                Team Tejas • IPS Academy
+            </div>
+            <h1 class="text-5xl sm:text-6xl md:text-8xl font-black mb-4 md:mb-6 text-white tracking-tighter uppercase mt-2 md:mt-4">AI <span class="text-gradient-purple">Sentinel</span></h1>
+            <p class="text-gray-400 mb-8 md:mb-12 text-base md:text-lg font-light tracking-wide max-w-2xl mx-auto">Deploying advanced neural networks to analyze URL structures, detect malicious patterns, and neutralise phishing signatures in real-time.</p>
+
+            <div class="glass-card p-6 md:p-10 rounded-3xl relative overflow-hidden sparky-target shadow-[0_0_60px_rgba(0,240,255,0.15)]" id="main-ai-scanner">
+                <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-cyan-500 rounded-tl-xl opacity-50"></div>
+                <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-cyan-500 rounded-br-xl opacity-50"></div>
+
+                <form id="scan-form" class="space-y-4 md:space-y-6 relative z-10" method="POST" action="/">
+                    <div id="input-state" class="space-y-4 md:space-y-6">
+                        <input name="url" type="text" required placeholder="https:// enter-target-url.com" class="cyber-input w-full rounded-xl px-4 py-4 md:px-6 md:py-5 text-lg md:text-xl text-center tracking-wide backdrop-blur-sm" />
+                        <button type="submit" class="neon-btn w-full font-bold py-4 md:py-5 rounded-xl text-lg md:text-xl cyber-interact">INITIALIZE DEEP SCAN</button>
+                    </div>
+
+                    <div id="loading-state" class="hidden flex-col items-center justify-center py-4">
+                        <div class="relative w-20 h-20 md:w-24 md:h-24 flex justify-center items-center mb-6">
+                            <div class="absolute inset-0 rounded-full border-t-4 border-b-4 border-cyan-400 animate-[spin_1.5s_linear_infinite] shadow-[0_0_15px_rgba(0,240,255,0.5)]"></div>
+                            <div class="absolute inset-3 rounded-full border-r-4 border-l-4 border-purple-500 animate-[spin_2s_linear_infinite_reverse] shadow-[0_0_15px_rgba(176,38,255,0.5)]"></div>
+                            <span class="text-2xl md:text-3xl animate-pulse">👁️</span>
+                        </div>
+                        <h3 class="text-lg md:text-xl font-bold text-cyan-400 tracking-widest uppercase animate-pulse">Scanning Neural Net...</h3>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="the-tejas-advantage" class="relative py-12 px-4 fade-in z-20">
+        <div class="mx-auto max-w-screen-lg">
+            <div class="glass-card unique-box p-6 md:p-12 rounded-3xl border-2 border-cyan-500/50 bg-gradient-to-br from-black/80 to-[#0a0515]/90 relative overflow-hidden">
+                <div class="text-center mb-8">
+                    <div class="inline-block mb-3 px-4 py-1 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-cyan-400/30 text-yellow-400 text-xs font-black tracking-[0.3em] uppercase">
+                        💡 The Tejas Advantage
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight">Why <span class="text-gradient-cyan">AI-Sentinel</span> is Unique</h2>
+                </div>
+
+                <div class="space-y-4 md:space-y-6 text-gray-300 text-base md:text-xl font-light leading-relaxed">
+                    <p>Most security websites are like lazy security guards—they just look at a website's "nametag" (the URL) and say it's safe. <b class="text-white font-bold">Hackers know this.</b> They use fake payment screenshots, hijacked mobile numbers, and fake Aadhar IDs to easily walk past normal security.</p>
+                    <p>That is why Team Tejas built a full <span class="text-purple-400 font-bold">Black Ops Forensic Suite</span>. Instead of just a nametag checker, we bring a digital magnifying glass, a lie-detector, and a math genius!</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-8 pt-6 border-t border-white/10">
+                        <div class="detail-card-3d flex gap-4 items-start cursor-default">
+                            <div class="text-2xl md:text-3xl drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">🔬</div>
+                            <div><h4 class="text-white font-bold uppercase tracking-widest text-xs md:text-sm mb-1">Pixel X-Ray</h4><p class="text-[10px] md:text-sm text-gray-400">We analyze image compression to catch Photoshopped payment screenshots.</p></div>
+                        </div>
+                        <div class="detail-card-3d flex gap-4 items-start cursor-default">
+                            <div class="text-2xl md:text-3xl drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">🪪</div>
+                            <div><h4 class="text-white font-bold uppercase tracking-widest text-xs md:text-sm mb-1">ID Math Checker</h4><p class="text-[10px] md:text-sm text-gray-400">We use the "Verhoeff Algorithm" to instantly prove if an Aadhar number is mathematically fake.</p></div>
+                        </div>
+                        <div class="detail-card-3d flex gap-4 items-start cursor-default">
+                            <div class="text-2xl md:text-3xl drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">🎭</div>
+                            <div><h4 class="text-white font-bold uppercase tracking-widest text-xs md:text-sm mb-1">URL Unmasking</h4><p class="text-[10px] md:text-sm text-gray-400">We force tiny, hidden links to "take off their mask" before you click them.</p></div>
+                        </div>
+                        <div class="detail-card-3d flex gap-4 items-start cursor-default">
+                            <div class="text-2xl md:text-3xl drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">🌍</div>
+                            <div><h4 class="text-white font-bold uppercase tracking-widest text-xs md:text-sm mb-1">IP Reputation</h4><p class="text-[10px] md:text-sm text-gray-400">We cross-check computer IP addresses with a global police watchlist.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advanced-modules" class="py-16 md:py-20 px-4 relative z-10 border-t border-white/5 bg-black/40 sparky-section">
+        <div class="mx-auto max-w-screen-xl"> 
+            <div class="text-center mb-12 md:mb-16 scattered">
+                <h2 class="text-4xl sm:text-5xl md:text-7xl font-black text-white mb-4 uppercase tracking-tighter" style="text-shadow: 0 0 40px rgba(0,240,255,0.4);">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-500 to-cyan-400 animate-pulse">ADVANCED</span> MODULES
+                </h2>
+                <p class="text-gray-400 text-sm md:text-lg tracking-widest max-w-2xl mx-auto font-light">Deploy specialized forensic tools to analyze isolated threat vectors.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-cyan-400 shadow-[0_0_25px_rgba(0,240,255,0.1)] scattered">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(0,240,255,0.5)]">📧</div>
+                        <div class="flex items-center gap-2 bg-black/50 px-2 py-1 rounded-full border border-yellow-500/50">
+                            <div class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></div>
+                            <span class="text-[8px] font-black text-cyan-400 tracking-widest uppercase">ONLINE</span>
+                        </div>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">Imposter ID</h4>
+                    <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Extract & verify sender email origins.</p>
+                    <form method="POST" action="/" class="space-y-4">
+                        <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-cyan-400 p-2">
+                            <input name="email_content" type="text" placeholder="paste email content..." class="w-full bg-transparent border-none text-white text-xs px-3 py-1 focus:outline-none" />
+                        </div>
+                        <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest">EXECUTE TRACE</button>
+                    </form>
+                </div>
+
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-purple-400 shadow-[0_0_25px_rgba(176,38,255,0.1)] scattered" style="border-top-color: rgba(176, 38, 255, 0.4);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(176,38,255,0.5)]">📱</div>
+                        <div class="flex items-center gap-2 bg-black/50 px-2 py-1 rounded-full border border-purple-500/30">
+                            <div class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></div>
+                            <span class="text-[8px] font-black text-purple-400 tracking-widest uppercase">ONLINE</span>
+                        </div>
+                    </div>
+                   <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">Panic Radar</h4>
+                   <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Detect smishing urgency logic in SMS.</p>
+                   <form method="POST" action="/" class="space-y-4">
+                       <div class="flex flex-col gap-2">
+                           <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-purple-400 p-2">
+                               <input name="sms_sender" type="text" placeholder="Sender ID (e.g. AD-INDBNK or +91...)" class="w-full bg-transparent border-none text-white text-xs px-3 py-1 focus:outline-none" />
+                           </div>
+                           <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-purple-400 p-2">
+                               <input name="sms" type="text" placeholder="Paste SMS text..." class="w-full bg-transparent border-none text-white text-xs px-3 py-1 focus:outline-none" />
+                           </div>
+                       </div>
+                       <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest" style="border-color: var(--neon-purple); color: var(--neon-purple);">ANALYZE SMS</button>
+                   </form>
+                </div>
+
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-emerald-400 shadow-[0_0_25px_rgba(16,185,129,0.1)] scattered" style="border-top-color: rgba(16, 185, 129, 0.4);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.5)]">📷</div>
+                        <div class="flex items-center gap-2 bg-black/50 px-2 py-1 rounded-full border border-emerald-500/30">
+                            <div class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></div>
+                            <span class="text-[8px] font-black text-emerald-400 tracking-widest uppercase">ONLINE</span>
+                        </div>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">QR Decoder</h4>
+                    <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Extract hidden payload links from codes.</p>
+                    <form method="POST" action="/" enctype="multipart/form-data" class="space-y-4">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-emerald-400 p-2 overflow-hidden">
+                                <input name="qr_image" type="file" accept="image/*" class="w-full bg-transparent text-gray-400 text-[10px] cursor-pointer focus:outline-none" />
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-emerald-500/50">OR</div>
+                            <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-emerald-400 p-2">
+                                <input name="qr_url" type="url" placeholder="Paste image link..." class="w-full bg-transparent border-none text-white text-xs px-2 focus:outline-none" />
+                            </div>
+                        </div>
+                        <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest" style="border-color: var(--neon-emerald); color: var(--neon-emerald);">DECRYPT QR</button>
+                    </form>
+                </div>
+
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-amber-500 shadow-[0_0_25px_rgba(245,158,11,0.1)] scattered" style="border-top-color: rgba(245, 158, 11, 0.4);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.5)]">🌍</div>
+                        <div class="flex items-center gap-2 bg-black/50 px-2 py-1 rounded-full border border-amber-500/30">
+                            <div class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></div>
+                            <span class="text-[8px] font-black text-amber-400 tracking-widest uppercase">ONLINE</span>
+                        </div>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">IP Radar</h4>
+                    <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Cross-check global IP reputation grids.</p>
+                    <form method="POST" action="/" class="space-y-4">
+                        <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-amber-500 p-2">
+                            <input name="ip_address" type="text" placeholder="192.168.x.x" class="w-full bg-transparent border-none text-white text-xs px-3 py-1 focus:outline-none" />
+                        </div>
+                        <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest" style="border-color: var(--neon-amber); color: var(--neon-amber);">PING RADAR</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="black-ops" class="py-16 md:py-24 px-4 relative z-10 border-t border-white/5 bg-[#0a0005] sparky-section">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-red-900/10 via-black to-black z-[-1] opacity-80"></div>
+
+        <div class="mx-auto max-w-screen-xl relative">
+            <div class="text-center mb-12 md:mb-16 scattered">
+                <div class="inline-block px-4 md:px-6 py-1 md:py-2 rounded-full border border-red-500/50 bg-red-500/10 text-white text-[10px] md:text-xs font-black tracking-[0.4em] uppercase animate-pulse mb-6 shadow-[0_0_20px_rgba(255,0,60,0.5)]">
+                    ☠️ CLASSIFIED BLACK OPS MODULES ☠️
+                </div>
+                <h2 class="text-4xl sm:text-5xl md:text-7xl font-black text-white mb-4 uppercase tracking-tighter" style="text-shadow: 0 0 40px rgba(255,0,60,0.4);">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-pink-500 to-red-500">FORENSIC</span> SUITE
+                </h2>
+                <p class="text-gray-400 text-sm md:text-lg tracking-widest max-w-2xl mx-auto font-light">Deep-level analysis tools. Detect manipulated evidence, unmask ghost signals, and scan the dark web.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-rose-500 shadow-[0_0_30px_rgba(244,63,94,0.15)] scattered" style="border-top-color: rgba(244, 63, 94, 0.4); background: rgba(20, 5, 10, 0.5);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(244,63,94,0.5)]">📞</div>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">Ghost Hunter</h4>
+                    <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Verify carrier & origin of mobile numbers.</p>
+                    <form method="POST" action="/" class="space-y-4">
+                        <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-rose-500 p-2">
+                            <input name="mobile_number" type="text" placeholder="+91 98765..." class="w-full bg-transparent border-none text-white text-xs px-3 py-1 focus:outline-none" />
+                        </div>
+                        <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest" style="border-color: var(--neon-rose); color: var(--neon-rose);">TRACE SIGNAL</button>
+                    </form>
+                </div>
+
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-indigo-500 shadow-[0_0_30px_rgba(99,102,241,0.15)] scattered" style="border-top-color: rgba(99, 102, 241, 0.4); background: rgba(10, 10, 25, 0.5);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(99,102,241,0.5)]">🪪</div>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">ID Validator</h4>
+                    <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Run Verhoeff algorithm on Aadhar structures.</p>
+                    <form method="POST" action="/" class="space-y-4">
+                        <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-indigo-500 p-2">
+                            <input name="aadhar_number" type="text" placeholder="12-digit ID..." class="w-full bg-transparent border-none text-white text-xs px-3 py-1 focus:outline-none" />
+                        </div>
+                        <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest" style="border-color: var(--neon-indigo); color: var(--neon-indigo);">VERIFY ID</button>
+                    </form>
+                </div>
+
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-lime-500 shadow-[0_0_30px_rgba(132,204,22,0.15)] scattered" style="border-top-color: rgba(132, 204, 22, 0.4); background: rgba(15, 20, 5, 0.5);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(132,204,22,0.5)]">🔬</div>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">Pixel X-Ray</h4>
+                    <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Detect ELA anomalies in screenshots.</p>
+                    <form method="POST" action="/" enctype="multipart/form-data" class="space-y-4">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-lime-500 p-2 overflow-hidden">
+                                <input name="screenshot_image" type="file" accept="image/*" class="w-full bg-transparent text-gray-400 text-[10px] cursor-pointer focus:outline-none" />
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-lime-500/50">OR</div>
+                            <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-lime-500 p-2">
+                                <input name="screenshot_url" type="url" placeholder="Paste image link..." class="w-full bg-transparent border-none text-white text-xs px-2 focus:outline-none" />
+                            </div>
+                        </div>
+                        <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest" style="border-color: var(--neon-lime); color: var(--neon-lime);">SCAN PIXELS</button>
+                    </form>
+                </div>
+
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-pink-500 shadow-[0_0_30px_rgba(236,72,153,0.15)] scattered" style="border-top-color: rgba(236, 72, 153, 0.4); background: rgba(15, 5, 15, 0.5);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(236,72,153,0.5)]">🎬</div>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">Deepfake Radar</h4>
+                    <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Extract & analyze frames for AI manipulation.</p>
+                    <form method="POST" action="/" enctype="multipart/form-data" class="space-y-4">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-pink-500 p-2 overflow-hidden">
+                                <input name="video_file" type="file" accept="video/*" class="w-full bg-transparent text-gray-400 text-[10px] cursor-pointer focus:outline-none" />
+                            </div>
+                            <div class="text-center text-[10px] font-bold text-pink-500/50">OR</div>
+                            <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-pink-500 p-2">
+                                <input name="video_url" type="url" placeholder="Paste video link..." class="w-full bg-transparent border-none text-white text-xs px-2 focus:outline-none" />
+                            </div>
+                        </div>
+                        <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest" style="border-color: #ec4899; color: #ec4899;">SCAN VIDEO</button>
+                    </form>
+                </div>
+
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-teal-500 shadow-[0_0_30px_rgba(20,184,166,0.15)] scattered" style="border-top-color: rgba(20, 184, 166, 0.4); background: rgba(5, 20, 20, 0.5);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(20,184,166,0.5)]">🎭</div>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">Mask Puller</h4>
+                    <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Force-unwrap bit.ly stealth links.</p>
+                    <form method="POST" action="/" class="space-y-4">
+                        <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-teal-500 p-2">
+                            <input name="short_url" type="text" placeholder="bit.ly/..." class="w-full bg-transparent border-none text-white text-xs px-3 py-1 focus:outline-none" />
+                        </div>
+                        <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest" style="border-color: var(--neon-teal); color: var(--neon-teal);">UNMASK URL</button>
+                    </form>
+                </div>
+
+                <div class="glass-card adv-card p-6 md:p-8 rounded-3xl group cyber-interact sparky-target hover:border-red-600 shadow-[0_0_30px_rgba(220,38,38,0.15)] scattered" style="border-top-color: rgba(220, 38, 38, 0.4); background: rgba(25, 5, 5, 0.5);">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl md:text-5xl group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(220,38,38,0.5)]">🕸️</div>
+                        <div class="flex items-center gap-2 bg-red-900/50 px-2 py-1 rounded-full border border-red-500/30 animate-pulse">
+                            <span class="text-[8px] font-black text-red-400 tracking-widest uppercase">DEEP SCAN</span>
+                        </div>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-black text-white mb-2 uppercase tracking-widest">Dark Web Alarm</h4>
+                    <p class="text-gray-500 text-[10px] md:text-xs mb-6 uppercase tracking-widest h-8">Check email in known data breaches.</p>
+                    <form method="POST" action="/" class="space-y-4">
+                        <div class="flex items-center bg-[#050505] rounded-lg border border-gray-800 focus-within:border-red-500 p-2">
+                            <input name="breach_email" type="text" placeholder="email@..." class="w-full bg-transparent border-none text-white text-xs px-3 py-1 focus:outline-none" />
+                        </div>
+                        <button type="submit" class="neon-btn w-full font-black py-3 rounded-xl text-xs tracking-widest" style="border-color: #ef4444; color: #ef4444;">SEARCH BREACHES</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="arcade-zone" class="py-16 md:py-24 relative z-10 border-t border-white/5 bg-black/40 sparky-section">
+        <div class="mx-auto max-w-screen-xl px-4 text-center">
+            <div class="inline-block mb-4 px-4 py-2 rounded-full border-2 border-cyan-500/50 bg-yellow-400/10 text-cyan-400 text-xs font-black tracking-[0.4em] uppercase animate-pulse shadow-[0_0_15px_rgba(0,240,255,0.3)] scattered">
+                🚨 Cyber Training Games 🚨
+            </div>
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-4 uppercase tracking-tight mt-2 md:mt-4 scattered">Can You <span class="text-gradient-cyan">Beat The AI?</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8 md:mb-12 text-sm md:text-lg scattered">Judges, test your skills! Step up and see if you can spot the hacker's traps before our AI does.</p>
+
+            <div class="arcade-screen p-6 md:p-12 max-w-5xl mx-auto sparky-target relative scattered" id="arcade-hub-box">
+                <div class="scanlines"></div>
+                
+                <div id="arcade-menu" class="relative z-10 fade-in">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                        <div class="glass-card p-6 md:p-8 rounded-2xl cursor-pointer cyber-interact hover:bg-cyan-900/40 border-yellow-500/50 text-left" onclick="startGame1()">
+                            <div class="flex items-center gap-4 mb-2"><div class="text-4xl md:text-5xl drop-shadow-[0_0_15px_rgba(0,240,255,0.5)]">🕵️‍♂️</div><h4 class="text-lg md:text-xl font-bold text-cyan-400 uppercase">Spot the Phish</h4></div>
+                            <p class="text-gray-400 text-[10px] md:text-xs ml-12 md:ml-16">Examine the URLs and login screens. Find the fake.</p>
+                        </div>
+                        <div class="glass-card p-6 md:p-8 rounded-2xl cursor-pointer cyber-interact hover:bg-purple-900/40 border-purple-500/30 text-left" onclick="startGame2()">
+                            <div class="flex items-center gap-4 mb-2"><div class="text-4xl md:text-5xl drop-shadow-[0_0_15px_rgba(176,38,255,0.5)]">💣</div><h4 class="text-lg md:text-xl font-bold text-purple-400 uppercase">Smash the Smish</h4></div>
+                            <p class="text-gray-400 text-[10px] md:text-xs ml-12 md:ml-16">Read the SMS texts and classify them before time runs out.</p>
+                        </div>
+                        <div class="glass-card p-6 md:p-8 rounded-2xl cursor-pointer cyber-interact hover:bg-lime-900/40 border-lime-500/30 text-left" onclick="startGame3()">
+                            <div class="flex items-center gap-4 mb-2"><div class="text-4xl md:text-5xl drop-shadow-[0_0_15px_rgba(132,204,22,0.5)]">🔬</div><h4 class="text-lg md:text-xl font-bold text-lime-400 uppercase">Pixel Detective</h4></div>
+                            <p class="text-gray-400 text-[10px] md:text-xs ml-12 md:ml-16">Which payment screenshot is Photoshopped?</p>
+                        </div>
+                        <div class="glass-card p-6 md:p-8 rounded-2xl cursor-pointer cyber-interact hover:bg-indigo-900/40 border-indigo-500/30 text-left" onclick="startGame4()">
+                            <div class="flex items-center gap-4 mb-2"><div class="text-4xl md:text-5xl drop-shadow-[0_0_15px_rgba(99,102,241,0.5)]">🪪</div><h4 class="text-lg md:text-xl font-bold text-indigo-400 uppercase">ID Inspector</h4></div>
+                            <p class="text-gray-400 text-[10px] md:text-xs ml-12 md:ml-16">Which Aadhar number passes the Verhoeff math test?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="game-1-area" class="relative z-10 hidden">
+                    <div class="flex justify-between items-center mb-4 md:mb-6 border-b border-yellow-500/50 pb-2 md:pb-4">
+                        <button onclick="abortGameWithGlitch()" class="text-cyan-400 hover:text-white text-[10px] md:text-sm font-bold uppercase tracking-widest">← Abort</button>
+                        <div class="text-white font-black tracking-widest text-sm md:text-xl">ROUND <span id="g1-round" class="text-cyan-400">1</span>/3</div>
+                        <div class="text-white font-black tracking-widest text-sm md:text-xl">SCORE: <span id="g1-score" class="text-emerald-400">0</span></div>
+                    </div>
+                    <div class="mission-box bg-cyan-900/40 border border-cyan-500 text-yellow-400 p-2 md:p-3 rounded-xl mb-4 md:mb-6 font-bold tracking-widest text-[10px] md:text-sm shadow-[0_0_15px_rgba(0,240,255,0.2)]">🎯 MISSION: Analyze the URLs below. Click on the FAKE website!</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10" id="g1-cards">
+                        <div id="card-a" class="glass-card rounded-3xl cursor-pointer cyber-interact border border-yellow-600 transition-colors overflow-hidden" onclick="guessGame1('A')">
+                            <div class="browser-mockup"><div class="browser-dot bg-red-500"></div><div class="browser-dot bg-yellow-500"></div><div class="browser-dot bg-green-500"></div></div>
+                            <span id="url-a" class="text-[10px] md:text-xs text-gray-300 block text-center font-mono py-2 bg-gray-900 border-b border-gray-700 w-full truncate px-2"></span>
+                            <div class="relative w-full h-32 md:h-48 overflow-hidden bg-gray-900 border-t border-gray-700">
+                                <div class="absolute inset-0 z-20 bg-black/10 hover:bg-transparent transition-colors duration-300"></div>
+                                <img id="img-a" alt="Game Screenshot A" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div id="card-b" class="glass-card rounded-3xl cursor-pointer cyber-interact border border-yellow-600 transition-colors overflow-hidden" onclick="guessGame1('B')">
+                            <div class="browser-mockup"><div class="browser-dot bg-red-500"></div><div class="browser-dot bg-yellow-500"></div><div class="browser-dot bg-green-500"></div></div>
+                            <span id="url-b" class="text-[10px] md:text-xs text-gray-300 block text-center font-mono py-2 bg-gray-900 border-b border-gray-700 w-full truncate px-2"></span>
+                            <div class="relative w-full h-32 md:h-48 overflow-hidden bg-gray-900 border-t border-gray-700">
+                                <div class="absolute inset-0 z-20 bg-black/10 hover:bg-transparent transition-colors duration-300"></div>
+                                <img id="img-b" alt="Game Screenshot B" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="g1-feedback" class="hidden mt-6 md:mt-8 p-4 md:p-6 rounded-2xl glass-card text-white text-center">
+                        <h3 id="g1-title" class="text-xl md:text-2xl font-black tracking-widest mb-2 uppercase"></h3>
+                        <p id="g1-desc" class="mb-4 md:mb-6 text-[10px] md:text-sm text-gray-300"></p>
+                        <button onclick="nextRoundG1()" id="g1-next-btn" class="neon-btn text-cyan-400 font-bold border-2 border-cyan-400 px-6 py-2 md:px-8 md:py-3 rounded-xl tracking-widest hover:bg-cyan-400 hover:text-black transition-all text-xs md:text-sm">NEXT ROUND</button>
+                    </div>
+                </div>
+
+                <div id="game-2-area" class="relative z-10 hidden">
+                    <div class="flex justify-between items-center mb-4 md:mb-6 border-b border-purple-500/30 pb-2 md:pb-4">
+                        <button onclick="abortGameWithGlitch()" class="text-purple-400 hover:text-white text-[10px] md:text-sm font-bold uppercase tracking-widest">← Abort</button>
+                        <div class="text-white font-black tracking-widest text-sm md:text-xl">TARGET <span id="g2-round" class="text-purple-400">1</span>/3</div>
+                        <div class="text-white font-black tracking-widest text-sm md:text-xl">SCORE: <span id="g2-score" class="text-emerald-400">0</span></div>
+                    </div>
+                    <div class="mission-box bg-purple-900/40 border border-purple-500 text-purple-300 p-2 md:p-3 rounded-xl mb-6 font-bold tracking-widest text-[10px] md:text-sm shadow-[0_0_15px_rgba(176,38,255,0.2)]">🎯 MISSION: Read the SMS. If it's a hacker trick, click SCAM!</div>
+                    <div class="max-w-md mx-auto">
+                        <div class="bg-gray-200 p-4 md:p-6 rounded-3xl rounded-br-none mb-8 shadow-xl relative">
+                            <div class="absolute bottom-0 right-[-10px] w-0 h-0 border-[15px] border-yellow-600 border-b-gray-200 border-l-gray-200"></div>
+                            <p id="g2-sms-text" class="text-black font-medium text-sm md:text-lg text-left leading-relaxed break-words whitespace-pre-wrap"></p>
+                        </div>
+                        <div id="g2-buttons" class="flex gap-4 justify-center">
+                            <button onclick="guessGame2('safe')" class="w-1/2 py-3 md:py-4 rounded-xl font-black text-lg md:text-xl tracking-widest bg-emerald-500/20 text-emerald-400 border-2 border-emerald-500 hover:bg-emerald-500 hover:text-black transition-colors cyber-interact">SAFE 🛡️</button>
+                            <button onclick="guessGame2('scam')" class="w-1/2 py-3 md:py-4 rounded-xl font-black text-lg md:text-xl tracking-widest bg-red-500/20 text-red-400 border-2 border-red-500 hover:bg-red-500 hover:text-black transition-colors cyber-interact">SCAM 🚨</button>
+                        </div>
+                        <div id="g2-feedback" class="hidden mt-6 p-4 rounded-xl border-2 transition-all bg-black/80 text-center">
+                            <h3 id="g2-title" class="text-xl md:text-2xl font-black uppercase tracking-widest mb-1 text-white"></h3>
+                            <p id="g2-desc" class="text-gray-300 text-[10px] md:text-sm mb-6"></p>
+                            <button onclick="nextRoundG2()" id="g2-next-btn" class="neon-btn w-full font-bold py-2 md:py-3 rounded-xl text-xs md:text-sm border-purple-500 text-purple-400">NEXT MESSAGE →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="game-3-area" class="relative z-10 hidden">
+                    <div class="flex justify-between items-center mb-4 md:mb-6 border-b border-lime-500/30 pb-2 md:pb-4">
+                        <button onclick="abortGameWithGlitch()" class="text-lime-400 hover:text-white text-[10px] md:text-sm font-bold uppercase tracking-widest">← Abort</button>
+                        <div class="text-white font-black tracking-widest text-sm md:text-xl">ROUND <span id="g3-round" class="text-lime-400">1</span>/2</div>
+                        <div class="text-white font-black tracking-widest text-sm md:text-xl">SCORE: <span id="g3-score" class="text-emerald-400">0</span></div>
+                    </div>
+                    <div class="mission-box bg-lime-900/40 border border-lime-500 text-lime-300 p-2 md:p-3 rounded-xl mb-6 font-bold tracking-widest text-[10px] md:text-sm shadow-[0_0_15px_rgba(132,204,22,0.2)]">🎯 MISSION: One of these payment receipts is Photoshopped. Click the FAKE receipt!</div>
+                    <div class="relative">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10" id="g3-cards">
+                            <div id="card3-a" class="glass-card p-4 rounded-3xl cursor-pointer cyber-interact border border-yellow-600" onclick="guessGame3('A')">
+                                <h4 class="text-lg md:text-xl font-bold text-white mb-3 tracking-widest uppercase">Screenshot A</h4>
+                                <div class="relative h-48 md:h-64 rounded-xl overflow-hidden bg-gray-800 flex items-center justify-center">
+                                    <div class="text-center p-3 md:p-4 bg-white rounded-lg w-3/4">
+                                        <p class="text-gray-500 text-[10px] md:text-xs font-bold">Payment Successful</p>
+                                        <p id="g3-amt-a" class="text-green-600 text-2xl md:text-3xl font-black my-2">₹50,000</p>
+                                        <p class="text-gray-400 text-[8px] md:text-[10px]">To: Online Store</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="card3-b" class="glass-card p-4 rounded-3xl cursor-pointer cyber-interact border border-yellow-600" onclick="guessGame3('B')">
+                                <h4 class="text-lg md:text-xl font-bold text-white mb-3 tracking-widest uppercase">Screenshot B</h4>
+                                <div class="relative h-48 md:h-64 rounded-xl overflow-hidden bg-gray-800 flex items-center justify-center">
+                                    <div class="text-center p-3 md:p-4 bg-white rounded-lg w-3/4">
+                                        <p class="text-gray-500 text-[10px] md:text-xs font-bold">Payment Successful</p>
+                                        <p id="g3-amt-b" class="text-green-600 text-2xl md:text-3xl font-black my-2">₹50,000</p>
+                                        <p class="text-gray-400 text-[8px] md:text-[10px]">To: Online Store</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="g3-feedback" class="hidden mt-6 md:mt-8 p-4 md:p-6 rounded-2xl glass-card border-2 transition-all text-white text-center">
+                        <h3 id="g3-title" class="text-xl md:text-3xl font-black uppercase tracking-widest mb-2"></h3>
+                        <p id="g3-desc" class="text-gray-300 mb-6 text-[10px] md:text-sm"></p>
+                        <button onclick="nextRoundG3()" id="g3-next-btn" class="neon-btn font-bold py-2 px-6 md:py-3 md:px-8 rounded-xl text-xs md:text-sm border-lime-500 text-lime-500 hover:bg-lime-500 hover:text-black">NEXT ROUND →</button>
+                    </div>
+                </div>
+
+                <div id="game-4-area" class="relative z-10 hidden">
+                    <div class="flex justify-between items-center mb-4 md:mb-6 border-b border-indigo-500/30 pb-2 md:pb-4">
+                        <button onclick="abortGameWithGlitch()" class="text-indigo-400 hover:text-white text-[10px] md:text-sm font-bold uppercase tracking-widest">← Abort</button>
+                        <div class="text-white font-black tracking-widest text-sm md:text-xl">ROUND <span id="g4-round" class="text-indigo-400">1</span>/2</div>
+                        <div class="text-white font-black tracking-widest text-sm md:text-xl">SCORE: <span id="g4-score" class="text-emerald-400">0</span></div>
+                    </div>
+                    <div class="mission-box bg-indigo-900/40 border border-indigo-500 text-indigo-300 p-2 md:p-3 rounded-xl mb-6 font-bold tracking-widest text-[10px] md:text-sm shadow-[0_0_15px_rgba(99,102,241,0.2)]">🎯 MISSION: Hackers use fake Aadhar IDs. Find the mathematically impossible number and click the FAKE ID!</div>
+                    <div class="max-w-2xl mx-auto space-y-4 md:space-y-6">
+                        <div id="card4-a" class="glass-card p-4 md:p-6 rounded-2xl cursor-pointer cyber-interact border border-yellow-600 transition-all" onclick="guessGame4('A')">
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl md:text-3xl">🪪</span>
+                                <span id="id-num-a" class="text-xl md:text-3xl font-mono text-white tracking-widest"></span>
+                                <span class="text-gray-500 text-[10px] md:text-sm uppercase font-bold">ID Card A</span>
+                            </div>
+                        </div>
+                        <div id="card4-b" class="glass-card p-4 md:p-6 rounded-2xl cursor-pointer cyber-interact border border-yellow-600 transition-all" onclick="guessGame4('B')">
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl md:text-3xl">🪪</span>
+                                <span id="id-num-b" class="text-xl md:text-3xl font-mono text-white tracking-widest"></span>
+                                <span class="text-gray-500 text-[10px] md:text-sm uppercase font-bold">ID Card B</span>
+                            </div>
+                        </div>
+                        <div id="g4-feedback" class="hidden mt-6 p-4 rounded-xl border-2 transition-all bg-black/80 text-center">
+                            <h3 id="g4-title" class="text-xl md:text-2xl font-black uppercase tracking-widest mb-1 text-white"></h3>
+                            <p id="g4-desc" class="text-gray-300 text-[10px] md:text-sm mb-6"></p>
+                            <button onclick="nextRoundG4()" id="g4-next-btn" class="neon-btn w-full font-bold py-2 md:py-3 rounded-xl text-xs md:text-sm border-indigo-500 text-indigo-400">NEXT ROUND →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="game-results-screen" class="relative z-10 hidden text-center py-6 md:py-10 fade-in">
+                    <h3 class="text-2xl md:text-4xl font-black text-white mb-2 uppercase tracking-widest drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]">TRAINING COMPLETE</h3>
+                    <p id="result-game-name" class="text-purple-400 text-[10px] md:text-sm font-bold tracking-[0.3em] uppercase mb-8"></p>
+                    <div class="glass-card p-6 md:p-8 rounded-3xl inline-block border-cyan-500/50 shadow-[0_0_30px_rgba(0,240,255,0.2)] mb-4 w-full max-w-md">
+                        <div class="text-gray-400 text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-2">Final Score</div>
+                        <div id="result-final-score" class="text-4xl md:text-5xl font-black text-white tracking-widest mb-6"></div>
+                        <div class="w-full bg-gray-800 rounded-full h-3 md:h-4 mb-2 overflow-hidden border border-gray-700">
+                            <div id="result-progress-bar" class="bg-gradient-to-r from-cyan-400 to-purple-500 h-3 md:h-4 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-gray-400 text-[10px] md:text-sm font-bold uppercase tracking-widest">Accuracy:</span>
+                            <span id="result-percentage" class="text-2xl md:text-3xl font-black text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-gray-500 text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mt-4">Your Hacker Rank:</div>
+                        <div id="result-rank" class="text-xl md:text-3xl font-black tracking-widest mt-2 drop-shadow-[0_0_10px_currentColor]"></div>
+                    </div>
+                    
+                    <button onclick="generateScorecard()" class="neon-btn mt-8 font-bold py-3 px-8 rounded-xl border-purple-500 text-purple-500 hover:bg-purple-500 hover:text-black transition-all">📸 GENERATE SCORECARD</button>
+                    <div id="scorecard-output" class="mt-4 hidden flex-col items-center"></div>
+
+                    <div class="mt-4">
+                        <button onclick="abortGameWithGlitch()" class="text-gray-400 hover:text-white font-bold py-2 px-4 uppercase tracking-widest transition-all mt-4 text-xs">← RETURN TO LOBBY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-16 md:py-24 relative z-10 border-t border-white/5 bg-black/20">
+        <div class="mx-auto max-w-screen-xl px-4">
+            <div class="mb-12 md:mb-16 text-center scattered">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 uppercase tracking-tight">Threat <span class="text-cyan-400">Intelligence</span> Base</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">Understanding the enemy is the first layer of defense. Learn how modern hackers manipulate data to bypass standard security.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <div class="glass-card p-6 md:p-8 rounded-2xl group hover:bg-cyan-900/10 cyber-interact scattered">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-yellow-400/20 rounded-xl flex items-center justify-center mb-4 md:mb-6 border border-cyan-500/50 group-hover:scale-110 transition-transform"><span class="text-xl md:text-2xl">🔗</span></div>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-3 uppercase tracking-wide">What is Phishing?</h3>
+                    <p class="text-gray-400 text-[10px] md:text-sm leading-relaxed">A cyberattack where attackers masquerade as a trusted entity to deceive victims into opening malicious links, leading to the theft of credentials or money.</p>
+                </div>
+                
+                <div class="glass-card p-6 md:p-8 rounded-2xl group hover:bg-rose-900/10 cyber-interact scattered">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-rose-500/20 rounded-xl flex items-center justify-center mb-4 md:mb-6 border border-rose-500/50 group-hover:scale-110 transition-transform"><span class="text-xl md:text-2xl">📞</span></div>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-3 uppercase tracking-wide">Ghost Numbers (VoIP)</h3>
+                    <p class="text-gray-400 text-[10px] md:text-sm leading-relaxed">Scammers use Voice Over IP (VoIP) to generate fake, untraceable phone numbers from over the internet. They spoof Caller ID to make it look like your bank is calling so you hand over your OTPs.</p>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-2xl group hover:bg-lime-900/10 cyber-interact scattered">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-lime-500/20 rounded-xl flex items-center justify-center mb-4 md:mb-6 border border-lime-500/50 group-hover:scale-110 transition-transform"><span class="text-xl md:text-2xl">📸</span></div>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-3 uppercase tracking-wide">Fake Screenshots</h3>
+                    <p class="text-gray-400 text-[10px] md:text-sm leading-relaxed">In P2P markets, scammers use Photoshop or apps like "SpoofPay" to create fake payment successful screens. Our Pixel X-Ray detects the hidden compression layers these edits leave behind.</p>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-2xl group hover:bg-amber-900/10 cyber-interact scattered">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-amber-500/20 rounded-xl flex items-center justify-center mb-4 md:mb-6 border border-amber-500/50 group-hover:scale-110 transition-transform"><span class="text-xl md:text-2xl">🌍</span></div>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-3 uppercase tracking-wide">Masked IPs</h3>
+                    <p class="text-gray-400 text-[10px] md:text-sm leading-relaxed">Hackers never attack from their home router. They bounce their signal through global Proxies, VPNs, or compromised IoT botnets to hide their location and bypass regional firewalls.</p>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-2xl group hover:bg-purple-900/10 cyber-interact scattered">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-purple-500/20 rounded-xl flex items-center justify-center mb-4 md:mb-6 border border-purple-500/50 group-hover:scale-110 transition-transform"><span class="text-xl md:text-2xl">🚩</span></div>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-3 uppercase tracking-wide">Common Red Flags</h3>
+                    <ul class="text-gray-400 text-[10px] md:text-sm leading-relaxed space-y-2">
+                        <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▹</span> Urgent or threatening language.</li>
+                        <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▹</span> Generic greetings (e.g., "Dear Customer").</li>
+                        <li class="flex items-start gap-2"><span class="text-purple-400 mt-1">▹</span> Mismatched or strangely spelled URLs.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-2xl group hover:bg-emerald-900/10 cyber-interact scattered">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-4 md:mb-6 border border-emerald-500/50 group-hover:scale-110 transition-transform"><span class="text-xl md:text-2xl">🛡️</span></div>
+                    <h3 class="text-lg md:text-xl font-bold text-white mb-3 uppercase tracking-wide">Prevention Protocol</h3>
+                    <p class="text-gray-400 text-[10px] md:text-sm leading-relaxed">Never trust Caller ID. Always verify URLs. Enable Multi-Factor Authentication (MFA) on all accounts, and never click links in unsolicited emails—navigate directly to the website yourself.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-16 md:py-24 relative z-10 border-t border-white/5 bg-black/60 backdrop-blur-sm sparky-section">
+        <div class="mx-auto max-w-screen-xl px-4">
+            <h2 class="mb-12 md:mb-20 text-center text-3xl md:text-5xl font-black text-white tracking-tight uppercase scattered">System <span class="text-gradient-cyan">Architects</span></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8">
+                <div class="glass-card p-6 md:p-8 rounded-3xl text-center group cyber-interact sparky-team scattered" data-member="Kavita Soni">
+                    <div class="relative mb-4 md:mb-6 mx-auto h-28 w-28 md:h-36 md:w-36">
+                        <div class="absolute inset-0 rounded-full border-t-2 border-r-2 border-cyan-400 group-hover:rotate-180 transition-transform duration-700"></div>
+                        <div class="absolute inset-0 rounded-full border-b-2 border-l-2 border-purple-500 group-hover:-rotate-180 transition-transform duration-700"></div>
+                        <img src="{{ url_for('static', filename='IMG_4.jpeg') }}" alt="Kavita Soni" class="h-full w-full rounded-full object-cover p-2" onerror="this.src='https://ui-avatars.com/api/?name=Kavita+Soni&background=00f0ff&color=000&font-size=0.33'"/>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white tracking-wide">Dr. Kavita Soni</h3>
+                    <div class="inline-block mt-2 md:mt-3 px-3 py-1 bg-yellow-400/10 border border-yellow-500/50 rounded text-cyan-400 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">Project Mentor</div>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-3xl text-center group cyber-interact sparky-team scattered" data-member="Yash R. Pandey">
+                    <div class="relative mb-4 md:mb-6 mx-auto h-28 w-28 md:h-36 md:w-36">
+                        <div class="absolute inset-0 rounded-full border-2 border-gray-700 group-hover:border-cyan-400 transition-colors duration-500 border-dashed animate-[spin_10s_linear_infinite]"></div>
+                        <img src="{{ url_for('static', filename='IMG_1 (1).jpeg') }}" alt="Yash R. Pandey" class="h-full w-full rounded-full object-cover p-2" onerror="this.src='https://ui-avatars.com/api/?name=Yash+Raj+Pandey&background=1e293b&color=fff'"/>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white tracking-wide">Yash R. Pandey</h3>
+                    <p class="text-gray-500 text-[10px] md:text-xs uppercase font-bold tracking-widest mt-2 md:mt-3">Cyber Analyst</p>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-3xl text-center group cyber-interact sparky-team scattered" data-member="Swatantra K.">
+                    <div class="relative mb-4 md:mb-6 mx-auto h-28 w-28 md:h-36 md:w-36">
+                        <div class="absolute inset-0 rounded-full border-2 border-gray-700 group-hover:border-cyan-400 transition-colors duration-500 border-dashed animate-[spin_10s_linear_infinite_reverse]"></div>
+                        <img src="{{ url_for('static', filename='IMG_1 (2).jpeg') }}" alt="Swatantra K." class="h-full w-full rounded-full object-cover p-2" onerror="this.src='https://ui-avatars.com/api/?name=Swatantra+Kumar&background=1e293b&color=fff'"/>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white tracking-wide">Swatantra K.</h3>
+                    <p class="text-gray-500 text-[10px] md:text-xs uppercase font-bold tracking-widest mt-2 md:mt-3">Creative Director</p>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-3xl text-center group relative overflow-hidden cyber-interact sparky-team scattered" data-member="Om Pandey">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-purple-500/30 to-transparent blur-xl"></div>
+                    <div class="relative mb-4 md:mb-6 mx-auto h-28 w-28 md:h-36 md:w-36">
+                        <div class="absolute inset-0 rounded-full border-t-2 border-b-2 border-purple-500 group-hover:rotate-90 transition-transform duration-500"></div>
+                        <img src="{{ url_for('static', filename='IMG_3.webp') }}" alt="Om Pandey" class="h-full w-full rounded-full object-cover p-2" onerror="this.src='https://ui-avatars.com/api/?name=Om+Pandey&background=b026ff&color=fff'"/>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white tracking-wide">Om Pandey</h3>
+                    <div class="inline-block mt-2 md:mt-3 px-3 py-1 bg-purple-500/10 border border-purple-500/30 rounded text-purple-400 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">Team Leader</div>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-3xl text-center group cyber-interact sparky-team scattered" data-member="Shruti Singh">
+                    <div class="relative mb-4 md:mb-6 mx-auto h-28 w-28 md:h-36 md:w-36">
+                        <div class="absolute inset-0 rounded-full border-2 border-gray-700 group-hover:border-cyan-400 transition-colors duration-500 border-dashed animate-[spin_10s_linear_infinite]"></div>
+                        <img src="{{ url_for('static', filename='IMG_5.jpeg') }}" alt="Shruti Singh" class="h-full w-full rounded-full object-cover p-2" onerror="this.src='https://ui-avatars.com/api/?name=Shruti+Singh&background=1e293b&color=fff'"/>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white tracking-wide">Shruti Singh </h3>
+                    <p class="text-gray-500 text-[10px] md:text-xs uppercase font-bold tracking-widest mt-2 md:mt-3">Tester/Researcher</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative z-10 border-t border-white/5 bg-black/80 pt-10 md:pt-16 pb-4 scattered">
+        <div class="glass-card p-4 md:p-6 rounded-2xl border border-cyan-500/50 shadow-[0_0_30px_rgba(0,240,255,0.2)] relative overflow-hidden group cyber-interact sparky-target mx-auto max-w-[90%] md:max-w-xl text-center" id="soc-dashboard">
+            <div class="absolute inset-0 bg-yellow-400/5 group-hover:bg-yellow-400/10 transition-colors duration-500"></div>
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-50"></div>
+            <h2 class="text-cyan-400 font-mono text-[10px] md:text-sm tracking-[0.2em] uppercase mb-2 drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">
+                🛡️ AI-Sentinel Threat Matrix 🛡️
+            </h2>
+            <div class="text-4xl md:text-6xl font-black text-rose-500 tracking-widest my-2 md:my-4 font-mono animate-pulse">
+                {{ threat_count }}
+            </div>
+            <p class="text-gray-400 text-[8px] md:text-xs font-bold tracking-[0.1em] uppercase">Global Threats Analyzed by Team Tejas</p>
+        </div>
+    </section>
+
+    <section id="feedback" class="py-16 px-4 relative z-10 bg-black/80 sparky-section scattered">
+        <div class="mx-auto max-w-screen-md relative sparky-target" id="mission-report">
+            <div class="text-center mb-8 md:mb-10">
+                <h2 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight">Mission <span class="text-green-500">Report</span></h2>
+                <p class="text-gray-400 mt-2 tracking-widest font-light text-[10px] md:text-sm">Open a secure channel to the Tejas Shield developers.</p>
+            </div>
+
+            <div class="rounded-xl border border-gray-700 bg-[#020202] shadow-[0_0_30px_rgba(0,255,0,0.1)] overflow-hidden">
+                <div class="bg-gray-900 px-4 py-2 flex items-center gap-2 border-b border-gray-700">
+                    <div class="w-2 h-2 md:w-3 md:h-3 rounded-full bg-red-500"></div>
+                    <div class="w-2 h-2 md:w-3 md:h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-2 h-2 md:w-3 md:h-3 rounded-full bg-green-500"></div>
+                    <span class="ml-2 md:ml-4 text-gray-400 text-[8px] md:text-xs font-mono tracking-widest">root@tejas-shield:~# secure_comm_link.sh</span>
+                </div>
+                <div class="p-4 md:p-8 font-mono">
+                    <p class="text-green-500 text-[10px] md:text-sm mb-4 md:mb-6 animate-pulse">>> INITIATING SECURE CONNECTION... ESTABLISHED.<br>>> WAITING FOR USER INPUT...</p>
+
+                    <form id="feedback-form" class="space-y-4 md:space-y-6">
+                        <input id="feedback-alias" name="alias" type="text" required class="w-full bg-transparent border-b border-green-500/30 text-green-400 focus:border-green-500 focus:outline-none py-2 transition-colors placeholder-green-900 text-xs md:text-base" placeholder="Alias">
+                        <input id="feedback-email" name="email" type="email" required class="w-full bg-transparent border-b border-green-500/30 text-green-400 focus:border-green-500 focus:outline-none py-2 transition-colors placeholder-green-900 text-xs md:text-base" placeholder="Email">
+                        <textarea id="feedback-message" name="message" required rows="4" class="w-full bg-transparent border border-green-500/30 rounded text-green-400 focus:border-green-500 focus:outline-none p-2 md:p-3 transition-colors placeholder-green-900 resize-none mt-1 text-xs md:text-base" placeholder="Feedback..."></textarea>
+                        <button type="button" class="w-full border-2 border-green-500 text-green-500 font-bold py-2 md:py-3 uppercase tracking-[0.2em] md:tracking-[0.3em] hover:bg-green-500 hover:text-black transition-all duration-300 cyber-interact text-xs md:text-base">
+                            [ TRANSMIT DATA ]
+                        </button>
+                    </form>
+                    <div id="feedback-success" class="hidden mt-6 text-center text-green-400 border border-green-500/30 p-4 rounded bg-green-500/10">
+                        <span class="animate-pulse text-xs md:text-base">> DATA ENCRYPTED AND TRANSMITTED SUCCESSFULLY. THANK YOU.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-8 md:py-10 text-center bg-black relative z-10 scattered">
+        <p class="text-gray-500 text-[8px] md:text-xs tracking-[0.2em] md:tracking-[0.3em] uppercase px-4">
+            © 2026 <span class="text-cyan-400 font-bold">TEAM TEJAS | IPS ACADEMY</span> | SECURING THE NEURAL NET
+        </p>
+    </footer>
+
+    <div id="hidden-scorecard" style="position: absolute; left: -9999px; top: 0; width: 450px; padding: 40px; background: linear-gradient(135deg, #0a0515, #1a0025); border: 4px solid #b026ff; border-radius: 20px; text-align: center; color: white; font-family: 'Space Grotesk', sans-serif;">
+        <h2 style="color: #00f0ff; font-size: 28px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;">Tejas Shield</h2>
+        <p style="color: #aaa; font-size: 14px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">AI-Sentinel Training Completed</p>
+        <div style="font-size: 60px; font-weight: 900; color: #10b981; margin: 20px 0; text-shadow: 0 0 20px rgba(16,185,129,0.5);" id="sc-score">100%</div>
+        <div style="font-size: 24px; font-weight: bold; color: #b026ff; text-transform: uppercase;" id="sc-rank">CYBER DEFENDER</div>
+        <p style="color: #777; font-size: 12px; margin-top: 30px; letter-spacing: 1px;">Can you beat my AI defense score?</p>
+    </div>
+
+    <script>
+        // --- ✨ PRO CASCADING TIMEOUT ENGINE ✨ ---
+        function TejasPreviewEngine(containerId, rawUrl, isThreat) {
+            const container = document.getElementById(containerId);
+            if (!container || !rawUrl) return;
+
+            const encodedUrl = encodeURIComponent(rawUrl);
+            
+            // APIs ordered by typical speed and reliability
+            const api1_Thum = `https://image.thum.io/get/width/600/crop/800/noanimate/${rawUrl}`;
+            const api2_WordPress = `https://s0.wordpress.com/mshots/v1/${encodedUrl}?w=600&h=400`;
+            const api3_SShot = `https://mini.s-shot.ru/1024x768/JPEG/1024/Z100/?${encodedUrl}`;
+
+            container.innerHTML = `<span class="text-cyan-400 font-mono animate-pulse">ESTABLISHING SECURE VISUAL LINK...</span>`;
+
+            // Professional Promise wrapper with a strict timeout killer
+            function fetchImageWithTimeout(src, timeoutMs) {
+                return new Promise((resolve, reject) => {
+                    const img = new Image();
+                    let timer = setTimeout(() => {
+                        img.src = ""; // Abort the fetch to free memory
+                        reject(new Error("API Timeout Exceeded"));
+                    }, timeoutMs);
+
+                    img.onload = () => {
+                        clearTimeout(timer);
+                        // WordPress sometimes returns a tiny 1x1 blank image while generating
+                        if (img.naturalWidth < 100) {
+                            reject(new Error("Image rejected: Generation placeholder detected"));
+                        } else {
+                            resolve(img);
+                        }
+                    };
+                    
+                    img.onerror = () => {
+                        clearTimeout(timer);
+                        reject(new Error("Server blocked image generation"));
+                    };
+                    
+                    img.src = src;
+                });
+            }
+
+            function applyImageStyle(img) {
+                img.className = "w-full h-48 md:h-64 object-cover opacity-90 transition-all duration-500 absolute top-0 left-0 z-10 fade-in";
+                if(isThreat) {
+                    img.className += " filter grayscale sepia sepia-red hue-rotate-180 opacity-70";
+                }
+                container.innerHTML = '';
+                container.appendChild(img);
+            }
+
+            function deployIframe() {
+                container.innerHTML = `
+                    <div class="absolute inset-0 z-20" style="pointer-events: none; background: transparent;"></div>
+                    <iframe src="${rawUrl}" class="absolute top-0 left-0 z-10 origin-top-left fade-in" style="width: 400%; height: 400%; transform: scale(0.25); border: none;" sandbox="allow-scripts allow-same-origin"></iframe>
+                `;
+            }
+
+            // Asynchronous Execution Flow
+            async function executeSequence() {
+                try {
+                    // Try Thum API (Give it 5 seconds)
+                    let img = await fetchImageWithTimeout(api1_Thum, 5000);
+                    applyImageStyle(img);
+                } catch (err1) {
+                    try {
+                        // Fallback to WordPress (Give it 6 seconds)
+                        let img = await fetchImageWithTimeout(api2_WordPress, 6000);
+                        applyImageStyle(img);
+                    } catch (err2) {
+                        try {
+                            // Final fallback to S-Shot (Give it 6 seconds)
+                            let img = await fetchImageWithTimeout(api3_SShot, 6000);
+                            applyImageStyle(img);
+                        } catch (err3) {
+                            if (isThreat) {
+                                // Never iframe a malicious site, it's a security risk
+                                container.innerHTML = `<span class="text-red-500 font-mono font-bold animate-pulse">⚠️ VISUAL BLOCKED: TARGET OFFLINE OR HIGHLY MALICIOUS</span>`;
+                            } else {
+                                deployIframe();
+                            }
+                        }
+                    }
+                }
+            }
+
+            executeSequence();
+        }
+
+        // --- ✨ SCATTERED SCROLL OBSERVER ✨ ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('assembled');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.scattered').forEach(el => observer.observe(el));
+        });
+
+        // --- ✨ SPARKY LOGIC ✨ ---
+        const sparkyContainer = document.getElementById('sparky-container');
+        const sparkyFlipWrapper = document.getElementById('sparky-flip-wrapper'); 
+        const sparkyImg = document.getElementById('sparky-sprite');
+        const assistantBubble = document.getElementById('sparky-bubble');
+        let assistantTimeout;
+        let walkTimeout;
+        let isHoveringTool = false; 
+
+        let currentX = window.innerWidth + 200; 
+        let currentY = window.innerHeight * 0.8;
+
+        function walkToLocation(targetX, targetY, textToSay) {
+            if (targetX < currentX) {
+                sparkyFlipWrapper.style.transform = 'scaleX(1)'; 
+                assistantBubble.style.left = '0'; assistantBubble.style.right = 'auto';
+            } else {
+                sparkyFlipWrapper.style.transform = 'scaleX(-1)'; 
+                assistantBubble.style.right = '0'; assistantBubble.style.left = 'auto';
+            }
+
+            targetY = Math.max(150, Math.min(targetY, window.innerHeight - 150));
+            const dist = Math.hypot(targetX - currentX, targetY - currentY);
+            if (dist < 10) return; 
+            const duration = Math.min(1500, Math.max(600, dist * 1.5)); 
+
+            sparkyContainer.style.transition = `top ${duration}ms linear, left ${duration}ms linear`;
+            
+            sparkyImg.classList.remove('sparky-walking');
+            sparkyImg.classList.add('sparky-walking');
+
+            currentX = targetX; currentY = targetY;
+            sparkyContainer.style.left = currentX + 'px';
+            sparkyContainer.style.top = currentY + 'px';
+
+            clearTimeout(walkTimeout);
+            walkTimeout = setTimeout(() => {
+                sparkyImg.classList.remove('sparky-walking');
+                sparkyImg.classList.add('sparky-idle');
+                if (textToSay) assistantSay(textToSay);
+            }, duration); 
+        }
+
+        function assistantSay(text) {
+            document.getElementById('sparky-text').innerHTML = text;
+            assistantBubble.classList.remove('hidden');
+            clearTimeout(assistantTimeout);
+            assistantTimeout = setTimeout(() => { assistantBubble.classList.add('hidden'); }, 5000); 
+        }
+
+        let lastSide = '';
+        document.addEventListener('mousemove', (e) => {
+            if(window.innerWidth < 768) return; 
+            if(isHoveringTool || !document.getElementById('sparky-chat-modal').classList.contains('hidden')) return;
+            
+            const currentSide = e.clientX < window.innerWidth / 2 ? 'left' : 'right';
+            if (currentSide !== lastSide) {
+                lastSide = currentSide;
+                let targetX = currentSide === 'left' ? window.innerWidth - 120 : 50; 
+                let targetY = window.innerHeight - 150; 
+                walkToLocation(targetX, targetY, ""); 
+            }
+        });
+
+        // --- ✨ THE GLITCH TRICKSTER ✨ ---
+        const glitchContainer = document.getElementById('glitch-container');
+        const glitchBubble = document.getElementById('glitch-bubble');
+        const glitchText = document.getElementById('glitch-text');
+        const glitchSprite = document.getElementById('glitch-sprite');
+        let glitchInterval;
+
+        const confusingQuotes = [
+            "Are you sure about that one? 🤷‍♂️",
+            "I'd click A... wait, no, B! 🤔",
+            "This looks totally safe... *cough* 🤥",
+            "Don't listen to Sparky, trust me! 🤡",
+            "Tick tock, make a choice! ⏳"
+        ];
+
+        function showGlitch() {
+            glitchContainer.classList.remove('opacity-0', 'scale-0');
+            glitchContainer.classList.add('opacity-100', 'scale-100');
+            moveGlitch();
+            glitchInterval = setInterval(moveGlitch, 4000);
+        }
+
+        function hideGlitch(callback) {
+            clearInterval(glitchInterval);
+            glitchText.innerHTML = "Bye bye! Don't get hacked! 👋";
+            glitchBubble.classList.remove('hidden');
+            glitchSprite.classList.add('animate-bounce');
+            
+            setTimeout(() => {
+                glitchContainer.classList.remove('opacity-100', 'scale-100');
+                glitchContainer.classList.add('opacity-0', 'scale-0');
+                glitchSprite.classList.remove('animate-bounce');
+                glitchBubble.classList.add('hidden');
+                if(callback) callback();
+            }, 2000);
+        }
+
+        function moveGlitch() {
+            const x = Math.random() * (window.innerWidth - 200) + 100;
+            const y = window.innerHeight - (Math.random() * 300 + 100);
+            
+            glitchContainer.style.left = x + 'px';
+            glitchContainer.style.top = y + 'px';
+            glitchSprite.style.transform = x > window.innerWidth/2 ? 'scaleX(-1)' : 'scaleX(1)';
+
+            if(Math.random() > 0.4) {
+                glitchText.innerHTML = confusingQuotes[Math.floor(Math.random() * confusingQuotes.length)];
+                glitchBubble.classList.remove('hidden');
+                setTimeout(() => glitchBubble.classList.add('hidden'), 3000);
+            }
+        }
+
+        function abortGameWithGlitch() {
+            if(!glitchContainer.classList.contains('scale-0')) {
+                hideGlitch(() => { showScreen('arcade-menu'); });
+            } else {
+                showScreen('arcade-menu');
+            }
+        }
+
+        function openArcade() {
+            document.getElementById('audio-click').play().catch(()=>{});
+            document.getElementById('arcade-zone').scrollIntoView({ behavior: 'smooth' });
+            showScreen('arcade-menu');
+        }
+
+        let chatMemory = []; 
+
+        function openSparkyChat() {
+            document.getElementById('audio-click').play().catch(()=>{});
+            document.getElementById('sparky-chat-modal').classList.remove('hidden');
+            isHoveringTool = true; 
+        }
+        function closeSparkyChat() {
+            document.getElementById('sparky-chat-modal').classList.add('hidden');
+            isHoveringTool = false; 
+        }
+
+        document.getElementById('sparky-chat-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const inputEl = document.getElementById('sparky-input');
+            const msg = inputEl.value;
+            if(!msg) return;
+
+            const historyDiv = document.getElementById('chat-history');
+            historyDiv.innerHTML += `<div class="chat-message-user"><p class="font-mono text-sm">${msg}</p></div>`;
+            inputEl.value = '';
+            historyDiv.scrollTop = historyDiv.scrollHeight;
+
+            chatMemory.push({role: "user", content: msg});
+
+            fetch('/sparky_chat', {
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ message: msg, history: chatMemory.slice(-10) })
+            }).then(res => res.json()).then(data => {
+                const botDiv = document.createElement('div'); botDiv.className = 'chat-message-bot';
+                const p = document.createElement('p'); p.className = 'font-mono text-sm';
+                botDiv.appendChild(p); historyDiv.appendChild(botDiv);
+
+                let i = 0; const text = data.response;
+                chatMemory.push({role: "assistant", content: text});
+
+                const typing = setInterval(() => {
+                    p.innerHTML += text.charAt(i); i++; historyDiv.scrollTop = historyDiv.scrollHeight;
+                    if(i >= text.length) clearInterval(typing);
+                }, 30);
+            });
+        });
+
+        const toolMessages = {
+            "Imposter ID": "⚡ Imposter ID: I check if emails are coming from real servers! No fakes allowed! 📧",
+            "Panic Radar": "⚡ Panic Radar: I read SMS messages to see if hackers are trying to scare you! 📱",
+            "QR Decoder": "⚡ QR Decoder: I use my special eyes to find hidden virus links inside QR codes! 📷",
+            "IP Radar": "⚡ IP Radar: I trace computer addresses to see if they belong to known bad guys! 🌍",
+            "Ghost Hunter": "⚡ Ghost Hunter: I ping phone networks to catch untraceable scam numbers! 📞",
+            "ID Validator": "⚡ ID Validator: I use super fast math to prove if an Aadhar card is fake! 🪪",
+            "Pixel X-Ray": "⚡ Pixel X-Ray: I scan the pixels in screenshots to catch Photoshop edits! 🔬",
+            "Mask Puller": "⚡ Mask Puller: I unwrap tiny links to show you where they really go! 🎭",
+            "Dark Web Alarm": "⚡ Dark Web Alarm: I search the dark internet to see if your email was leaked! 🕸️",
+            "Deepfake Radar": "⚡ Deepfake Radar: I analyze video frames to catch AI-generated deepfakes! 🎬",
+            "URL Scanner": "⚡ AI Sentinel: Paste a link here, and my neural net will predict if it's a phishing site! 🚀",
+            "Arcade": "⚡ Judges! Welcome to the Arcade Hub! Come play my mini-games and try to beat my AI brain! 🎮",
+            "Threat Matrix": "⚡ This scoreboard counts every single hacker we've stopped globally! 📈",
+            "Mission Report": "⚡ Want to leave feedback? Type a secure message to Team Tejas here! 💬",
+            "Advanced Modules": "⚡ Welcome to Advanced Modules! Here we have online APIs to trace emails, IPs, and decode payloads!",
+            "Forensic Suite": "⚡ The Classified Black Ops Forensic Suite! These are deep-level offline tools to mathematically destroy hacker illusions!",
+            "System Architects": "⚡ Meet the genius architects behind AI-Sentinel! Team Tejas from IPS Academy!",
+            "Kavita Soni": "⚡ Kavita Soni is our brilliant Project Mentor! She guides our neural net! 🧠",
+            "Yash R. Pandey": "⚡ Yash R. Pandey! Our elite Cyber Analyst tracking down the threats! 🕵️‍♂️",
+            "Swatantra K.": "⚡ Swatantra K.! The Creative Director making sure our UI is flawless! 🎨",
+            "Om Pandey": "⚡ Om Pandey! The fearless Team Leader directing the Black Ops! 👑",
+            "Shruti Singh": "⚡ Shruti Singh! Our dedicated Tester & Researcher finding every weakness! 🔍"
+        };
+
+        function getToolHoverCoordinates(el) {
+            const rect = el.getBoundingClientRect();
+            let targetX = (rect.left + (rect.width/2) > window.innerWidth / 2) ? Math.max(20, window.innerWidth * 0.05) : Math.min(window.innerWidth - 120, window.innerWidth * 0.85);
+            let targetY = rect.top + (rect.height / 2) - 80;
+            return { x: targetX, y: targetY };
+        }
+
+        document.querySelectorAll('.sparky-target, .adv-card, .sparky-team, .sparky-section').forEach(el => {
+            el.addEventListener('mouseenter', function() {
+                if(window.innerWidth < 768) return; 
+                isHoveringTool = true;
+                let textToSay = "";
+                const titleEl = this.querySelector('h4') || this.querySelector('h3') || this.querySelector('h2');
+                
+                if (this.id === 'main-ai-scanner') textToSay = toolMessages["URL Scanner"];
+                else if (this.id === 'soc-dashboard') textToSay = toolMessages["Threat Matrix"];
+                else if (this.closest('#arcade-zone') && !this.closest('#game-1-area') && !this.closest('#game-2-area') && !this.closest('#game-3-area') && !this.closest('#game-4-area')) textToSay = toolMessages["Arcade"];
+                else if (this.id === 'mission-report') textToSay = toolMessages["Mission Report"];
+                else if (this.classList.contains('sparky-team')) textToSay = toolMessages[this.getAttribute('data-member')];
+                else {
+                    let key = titleEl ? titleEl.innerText.replace('ADVANCED MODULES', 'Advanced Modules').replace('FORENSIC SUITE', 'Forensic Suite').replace('SYSTEM ARCHITECTS', 'System Architects') : '';
+                    if(toolMessages[key]) textToSay = toolMessages[key];
+                }
+
+                if(textToSay) {
+                    const coords = getToolHoverCoordinates(this);
+                    walkToLocation(coords.x, coords.y, textToSay);
+                }
+            });
+            el.addEventListener('mouseleave', function() {
+                isHoveringTool = false; 
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            currentX = Math.min(currentX, window.innerWidth - 120);
+            currentY = Math.min(currentY, window.innerHeight - 150);
+            sparkyContainer.style.left = currentX + 'px';
+            sparkyContainer.style.top = currentY + 'px';
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                sparkyContainer.classList.remove('opacity-0');
+                currentY = window.innerHeight - 150;
+                currentX = window.innerWidth > 768 ? window.innerWidth - 120 : window.innerWidth / 2;
+                sparkyContainer.style.top = currentY + 'px';
+                sparkyContainer.style.left = currentX + 'px';
+                if(window.innerWidth > 768) sparkyFlipWrapper.style.transform = 'scaleX(-1)'; 
+
+                sparkyImg.classList.remove('sparky-idle');
+                sparkyImg.classList.add('sparky-waving'); 
+
+                setTimeout(() => {
+                    assistantSay("Pika Pika! ⚡ Welcome to AI-Sentinel! I am Sparky, an AI built by Team Tejas. Click on me to chat!");
+                    setTimeout(() => {
+                        sparkyImg.classList.remove('sparky-waving');
+                        sparkyImg.classList.add('sparky-idle');
+                    }, 3000);
+                }, 500);
+            }, 500);
+        });
+
+        function closeModal() { document.getElementById('cyber-modal').style.display='none'; document.body.style.overflow = 'auto'; }
+
+        document.getElementById('scan-form').addEventListener('submit', function(e) {
+            e.preventDefault(); document.getElementById('audio-scan').play().catch(() => {});
+            document.getElementById('input-state').style.display = 'none';
+            const loadingState = document.getElementById('loading-state');
+            loadingState.classList.remove('hidden'); loadingState.classList.add('flex');
+            setTimeout(() => { this.submit(); }, 5000);
+        });
+
+        document.getElementById('feedback-form').querySelector('button').addEventListener('click', function(e) {
+            e.preventDefault(); 
+            const btn = this; const inputs = document.getElementById('feedback-form').querySelectorAll('input, textarea');
+            const alias = inputs[0].value || 'Anonymous'; const email = inputs[1].value || 'Unknown'; const message = inputs[2].value;
+            if(!message) { alert("Please enter a message!"); return; }
+            btn.innerText = '[ ENCRYPTING... ]';
+            let formData = new FormData(); formData.append('alias', alias); formData.append('email', email); formData.append('message', message);
+            fetch('/submit_feedback', { method: 'POST', body: formData }).then(response => {
+                document.getElementById('feedback-form').classList.add('hidden');
+                document.getElementById('feedback-success').classList.remove('hidden');
+            });
+        });
+
+        const winAudio = document.getElementById('audio-win');
+        const loseAudio = document.getElementById('audio-lose');
+
+        function showScreen(id) {
+            ['arcade-menu', 'game-1-area', 'game-2-area', 'game-3-area', 'game-4-area', 'game-results-screen'].forEach(screen => {
+                const el = document.getElementById(screen); if(el) el.classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function generateScorecard() {
+            const sc = document.getElementById('hidden-scorecard');
+            const outputDiv = document.getElementById('scorecard-output');
+            
+            document.getElementById('sc-score').innerText = document.getElementById('result-percentage').innerText;
+            document.getElementById('sc-rank').innerText = document.getElementById('result-rank').innerText;
+            
+            outputDiv.innerHTML = "<p class='text-cyan-400 font-bold uppercase animate-pulse mb-2'>Generating Image...</p>";
+            outputDiv.classList.remove('hidden');
+            outputDiv.style.display = 'flex';
+
+            html2canvas(sc, { backgroundColor: '#0a0515', scale: 2 }).then(canvas => {
+                let img = new Image();
+                img.src = canvas.toDataURL("image/png");
+                img.className = "rounded-xl border-2 border-purple-500 shadow-[0_0_20px_rgba(176,38,255,0.4)] mt-2 max-w-full";
+                
+                outputDiv.innerHTML = "<p class='text-purple-400 text-xs font-bold uppercase tracking-widest mb-2'>Right-click or Long-Press to save!</p>";
+                outputDiv.appendChild(img);
+            }).catch(err => {
+                console.error("Screenshot failed:", err);
+                outputDiv.innerHTML = "<p class='text-red-500'>Screenshot generation failed.</p>";
+            });
+        }
+
+        function showGameResults(score, maxScore, gameName) {
+            hideGlitch(); 
+            ['game-1-area', 'game-2-area', 'game-3-area', 'game-4-area'].forEach(screen => {
+                const el = document.getElementById(screen); if(el) el.classList.add('hidden');
+            });
+            document.getElementById('game-results-screen').classList.remove('hidden');
+            const percentage = Math.round((score / maxScore) * 100);
+            document.getElementById('result-game-name').innerText = "MODULE: " + gameName;
+            document.getElementById('result-final-score').innerText = score + " / " + maxScore;
+            document.getElementById('result-percentage').innerText = percentage + "%";
+            
+            document.getElementById('scorecard-output').classList.add('hidden');
+            
+            setTimeout(() => { document.getElementById('result-progress-bar').style.width = percentage + "%"; }, 100); 
+            let rank = "", rankColor = "";
+            if(percentage === 100) { rank = "ULTIMATE AI SENTINEL 👑"; rankColor = "text-cyan-400"; } 
+            else if (percentage >= 50) { rank = "CYBER DEFENDER 🛡️"; rankColor = "text-emerald-400"; } 
+            else { rank = "EASY TARGET 🎯"; rankColor = "text-red-400"; }
+            const rankEl = document.getElementById('result-rank');
+            rankEl.innerText = rank; rankEl.className = "text-2xl md:text-3xl font-black tracking-widest mt-2 " + rankColor;
+        }
+
+        // ==========================================
+        // GAME 1: SPOT THE PHISH 
+        // ==========================================
+        let g1CurrentRound = 0, g1Score = 0, g1CanClick = true;
+        const g1Data = [
+            { urlA: "https://www.netflix.com/login", urlB: "https://www.netfiix-update.com/login", rawA: "https://www.netflix.com/login", rawB: "https://help.netflix.com/en/", fakeIs: 'B', explanation: "Notice the 'i' instead of 'l' in Netflix? Hackers use typosquatting to trick you!" },
+            { urlA: "https://secure-pay.paypal-verify.com", urlB: "https://www.paypal.com/signin", rawA: "https://developer.paypal.com/", rawB: "https://www.paypal.com/signin", fakeIs: 'A', explanation: "Real companies put their name right before the '.com'. If it says 'paypal-verify.com', it's a scammer!" },
+            { urlA: "http://www.bankofamerica.com", urlB: "https://www.bankofamerica.com", rawA: "https://www.bankofamerica.com/", rawB: "https://promotions.bankofamerica.com/", fakeIs: 'A', explanation: "Website A is missing the 'S' in HTTPS. It doesn't have an SSL padlock!" }
+        ];
+
+        function startGame1() { g1CurrentRound = 0; g1Score = 0; document.getElementById('g1-score').innerText = g1Score; showScreen('game-1-area'); loadRoundG1(); showGlitch(); }
+        function loadRoundG1() {
+            g1CanClick = false; document.getElementById('g1-round').innerText = g1CurrentRound + 1; document.getElementById('g1-feedback').classList.add('hidden');
+            const cardA = document.getElementById('card-a'), cardB = document.getElementById('card-b');
+            cardA.style.borderColor = 'transparent'; cardB.style.borderColor = 'transparent';
+            const rd = g1Data[g1CurrentRound]; 
+            document.getElementById('url-a').innerText = rd.urlA; 
+            document.getElementById('url-b').innerText = rd.urlB; 
+            
+            const sShotBase = "https://image.thum.io/get/width/600/crop/800/noanimate/";
+            document.getElementById('img-a').src = sShotBase + encodeURIComponent(rd.rawA);
+            document.getElementById('img-b').src = sShotBase + encodeURIComponent(rd.rawB);
+
+            setTimeout(() => { g1CanClick = true; }, 500);
+        }
+        function guessGame1(guess) {
+            if(!g1CanClick) return; g1CanClick = false; 
+            const rd = g1Data[g1CurrentRound], fb = document.getElementById('g1-feedback'), t = document.getElementById('g1-title'); fb.classList.remove('hidden');
+            if(guess === rd.fakeIs) { winAudio.currentTime = 0; winAudio.play().catch(()=>{}); g1Score += 100; document.getElementById('g1-score').innerText = g1Score; fb.style.borderColor = '#10b981'; t.style.color = '#10b981'; t.innerText = "🎯 THREAT NEUTRALIZED!"; } 
+            else { loseAudio.currentTime = 0; loseAudio.play().catch(()=>{}); fb.style.borderColor = '#ff003c'; t.style.color = '#ff003c'; t.innerText = "🚨 SYSTEM COMPROMISED!"; }
+            document.getElementById('g1-desc').innerText = rd.explanation; document.getElementById('card-' + rd.fakeIs.toLowerCase()).style.borderColor = '#ff003c'; document.getElementById('g1-next-btn').innerText = g1CurrentRound === 2 ? "VIEW RESULTS" : "NEXT ROUND →";
+        }
+        function nextRoundG1() { g1CurrentRound++; if(g1CurrentRound < 3) loadRoundG1(); else showGameResults(g1Score, 300, "SPOT THE PHISH"); }
+
+        // ==========================================
+        // GAME 2: SMASH THE SMISH
+        // ==========================================
+        let g2CurrentRound = 0, g2Score = 0, g2CanClick = true;
+        const g2Data = [
+            { text: "Netflix: Your payment method failed. Update your billing details immediately here: http://nctflix-billing-update.com", type: "scam", explanation: "Scare tactics + typo in the URL (nctflix)." },
+            { text: "URGENT: Your free MP3 download of 'Sun Raha Hai Na Tu' is ready! Click here to download now: http://music-promo-b1z.com/virus", type: "scam", explanation: "Hackers use things you love (like music!) to trick you into downloading malware." },
+            { text: "Bank Alert: Did you attempt a login from a new device? If not, reply NO to this automated message.", type: "safe", explanation: "Real banks usually ask you to reply to a text, they rarely send random weird links." }
+        ];
+
+        function startGame2() { g2CurrentRound = 0; g2Score = 0; document.getElementById('g2-score').innerText = g2Score; showScreen('game-2-area'); loadRoundG2(); showGlitch(); }
+        function loadRoundG2() {
+            g2CanClick = true; document.getElementById('g2-round').innerText = g2CurrentRound + 1; document.getElementById('g2-feedback').classList.add('hidden'); document.getElementById('g2-buttons').style.display = 'flex';
+            const textEl = document.getElementById('g2-sms-text'); textEl.innerText = "";
+            const fullText = g2Data[g2CurrentRound].text; let i = 0;
+            const typing = setInterval(() => { textEl.innerText += fullText.charAt(i); i++; if(i >= fullText.length) clearInterval(typing); }, 20); 
+        }
+        function guessGame2(guess) {
+            if(!g2CanClick) return; g2CanClick = false; document.getElementById('g2-buttons').style.display = 'none'; 
+            const rd = g2Data[g2CurrentRound], fb = document.getElementById('g2-feedback'), t = document.getElementById('g2-title'); fb.classList.remove('hidden');
+            if(guess === rd.type) { winAudio.currentTime = 0; winAudio.play().catch(()=>{}); g2Score += 50; document.getElementById('g2-score').innerText = g2Score; fb.style.borderColor = '#10b981'; t.style.color = '#10b981'; t.innerText = "✅ CORRECT DETECT"; } 
+            else { loseAudio.currentTime = 0; loseAudio.play().catch(()=>{}); fb.style.borderColor = '#ff003c'; t.style.color = '#ff003c'; t.innerText = "❌ WRONG MOVE"; }
+            document.getElementById('g2-desc').innerText = rd.explanation; document.getElementById('g2-next-btn').innerText = g2CurrentRound === 2 ? "VIEW RESULTS" : "NEXT MESSAGE →";
+        }
+        function nextRoundG2() { g2CurrentRound++; if(g2CurrentRound < 3) loadRoundG2(); else showGameResults(g2Score, 150, "SMASH THE SMISH"); }
+
+        // ==========================================
+        // GAME 3: PIXEL DETECTIVE
+        // ==========================================
+        let g3CurrentRound = 0, g3Score = 0, g3CanClick = true;
+        const g3Data = [
+            { amtA: "₹50,000", fontA: "font-black", amtB: "₹50,000", fontB: "font-serif tracking-widest", fakeIs: 'B', explanation: "Notice how Screenshot B has a totally different font for the number? Hackers use cheap apps to type fake numbers over real receipts. Tejas AI's Pixel X-Ray catches the mismatched pixels instantly." },
+            { amtA: "₹25,000", fontA: "font-black translate-y-[2px]", amtB: "₹25,000", fontB: "font-black", fakeIs: 'A', explanation: "Did you see it? The numbers in Screenshot A are slightly misaligned and blurry. That's a classic sign of a Photoshopped layer!" }
+        ];
+
+        function startGame3() { g3CurrentRound = 0; g3Score = 0; document.getElementById('g3-score').innerText = g3Score; showScreen('game-3-area'); loadRoundG3(); showGlitch(); }
+        function loadRoundG3() {
+            g3CanClick = true; document.getElementById('g3-round').innerText = g3CurrentRound + 1; document.getElementById('g3-feedback').classList.add('hidden');
+            const rd = g3Data[g3CurrentRound];
+            const amtAEl = document.getElementById('g3-amt-a'), amtBEl = document.getElementById('g3-amt-b');
+            amtAEl.innerText = rd.amtA; amtAEl.className = "text-green-600 text-2xl md:text-3xl my-2 " + rd.fontA;
+            amtBEl.innerText = rd.amtB; amtBEl.className = "text-green-600 text-2xl md:text-3xl my-2 " + rd.fontB;
+            document.getElementById('card3-a').style.borderColor = 'transparent'; document.getElementById('card3-b').style.borderColor = 'transparent';
+        }
+        function guessGame3(guess) {
+            if(!g3CanClick) return; g3CanClick = false; 
+            const rd = g3Data[g3CurrentRound], fb = document.getElementById('g3-feedback'), t = document.getElementById('g3-title'); fb.classList.remove('hidden');
+            if(guess === rd.fakeIs) { winAudio.currentTime = 0; winAudio.play().catch(()=>{}); g3Score += 100; document.getElementById('g3-score').innerText = g3Score; fb.style.borderColor = '#84cc16'; t.style.color = '#84cc16'; t.innerText = "🔍 FAKE PIXELS FOUND!"; } 
+            else { loseAudio.currentTime = 0; loseAudio.play().catch(()=>{}); fb.style.borderColor = '#ff003c'; t.style.color = '#ff003c'; t.innerText = "🚨 YOU WERE SCAMMED!"; }
+            document.getElementById('g3-desc').innerText = rd.explanation; document.getElementById('card3-' + rd.fakeIs.toLowerCase()).style.borderColor = '#ff003c'; document.getElementById('g3-next-btn').innerText = g3CurrentRound === 1 ? "VIEW RESULTS" : "NEXT ROUND →";
+        }
+        function nextRoundG3() { g3CurrentRound++; if(g3CurrentRound < 2) loadRoundG3(); else showGameResults(g3Score, 200, "PIXEL DETECTIVE"); }
+
+        // ==========================================
+        // GAME 4: ID INSPECTOR
+        // ==========================================
+        let g4CurrentRound = 0, g4Score = 0, g4CanClick = true;
+        const g4Data = [
+            { idA: "[Aadhaar Redacted]", idB: "[Aadhaar Redacted]", fakeIs: 'B', explanation: "To human eyes, they both look like 12-digit numbers. But the Tejas AI Validator ran the Verhoeff algorithm in 0.01 seconds and proved ID Card B is mathematically impossible. A hacker just mashed their keyboard!" },
+            { idA: "[Aadhaar Redacted]", idB: "[Aadhaar Redacted]", fakeIs: 'A', explanation: "ID Card A is obviously a pattern generated by a lazy scammer. The Verhoeff math test immediately rejected it." }
+        ];
+
+        function startGame4() { g4CurrentRound = 0; g4Score = 0; document.getElementById('g4-score').innerText = g4Score; showScreen('game-4-area'); loadRoundG4(); showGlitch(); }
+        function loadRoundG4() {
+            g4CanClick = true; document.getElementById('g4-round').innerText = g4CurrentRound + 1; document.getElementById('g4-feedback').classList.add('hidden');
+            document.getElementById('id-num-a').innerText = g4Data[g4CurrentRound].idA; document.getElementById('id-num-b').innerText = g4Data[g4CurrentRound].idB;
+            document.getElementById('card4-a').style.borderColor = 'transparent'; document.getElementById('card4-b').style.borderColor = 'transparent';
+        }
+        function guessGame4(guess) {
+            if(!g4CanClick) return; g4CanClick = false; 
+            const rd = g4Data[g4CurrentRound], fb = document.getElementById('g4-feedback'), t = document.getElementById('g4-title'); fb.classList.remove('hidden');
+            if(guess === rd.fakeIs) { winAudio.currentTime = 0; winAudio.play().catch(()=>{}); g4Score += 100; document.getElementById('g4-score').innerText = g4Score; fb.style.borderColor = '#6366f1'; t.style.color = '#6366f1'; t.innerText = "✅ MATH CHECKS OUT!"; } 
+            else { loseAudio.currentTime = 0; loseAudio.play().catch(()=>{}); fb.style.borderColor = '#ff003c'; t.style.color = '#ff003c'; t.innerText = "❌ ALGORITHM FAILED!"; }
+            document.getElementById('g4-desc').innerText = rd.explanation; document.getElementById('card4-' + rd.fakeIs.toLowerCase()).style.borderColor = '#ff003c'; document.getElementById('g4-next-btn').innerText = g4CurrentRound === 1 ? "VIEW RESULTS" : "NEXT ROUND →";
+        }
+        function nextRoundG4() { g4CurrentRound++; if(g4CurrentRound < 2) loadRoundG4(); else showGameResults(g4Score, 200, "ID INSPECTOR"); }
+
+    </script>
+</body>
+</html>
